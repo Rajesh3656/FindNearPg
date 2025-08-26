@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Near PG in {{ city_name }} - Best PG Accommodation {{ city_name }}</title>
+    <meta name="description" content="Find the best PG accommodation in {{ city_name }}. Discover verified paying guest houses, student housing, and affordable accommodation options in {{ city_name }} with FindNearPg.">
+    <meta name="keywords" content="PG accommodation {{ city_name }}, paying guest {{ city_name }}, student housing {{ city_name }}, find near pg {{ city_name }}, affordable accommodation {{ city_name }}">
+    <link rel="canonical" href="https://findnearpg.onrender.com/pg-accommodation/{{ city_slug }}">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://findnearpg.onrender.com/pg-accommodation/{{ city_slug }}">
+    <meta property="og:title" content="Find Near PG in {{ city_name }} - Best PG Accommodation {{ city_name }}">
+    <meta property="og:description" content="Find the best PG accommodation in {{ city_name }}. Discover verified paying guest houses, student housing, and affordable accommodation options.">
+    <meta property="og:image" content="https://findnearpg.onrender.com/static/images/{{ city_slug }}-pg-accommodation.jpg">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://findnearpg.onrender.com/pg-accommodation/{{ city_slug }}">
+    <meta name="twitter:title" content="Find Near PG in {{ city_name }} - Best PG Accommodation {{ city_name }}">
+    <meta name="twitter:description" content="Find the best PG accommodation in {{ city_name }}. Discover verified paying guest houses, student housing, and affordable accommodation options.">
+    <meta name="twitter:image" content="https://findnearpg.onrender.com/static/images/{{ city_slug }}-pg-accommodation.jpg">
+    
+    <!-- Additional Meta Tags -->
+    <meta name="theme-color" content="#FFD700">
+    <meta name="apple-mobile-web-app-title" content="FindNearPg">
+    <meta name="application-name" content="FindNearPg">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2919350397675296" crossorigin="anonymous"></script>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Find Near PG in {{ city_name }}",
+        "description": "Find the best PG accommodation in {{ city_name }}. Discover verified paying guest houses, student housing, and affordable accommodation options.",
+        "url": "https://findnearpg.onrender.com/pg-accommodation/{{ city_slug }}",
+        "telephone": "+91-9876543210",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "{{ city_name }}",
+            "addressCountry": "IN"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "{{ city_coordinates.lat }}",
+            "longitude": "{{ city_coordinates.lng }}"
+        },
+        "priceRange": "₹₹",
+        "image": "https://findnearpg.onrender.com/static/images/{{ city_slug }}-pg-accommodation.jpg",
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "reviewCount": "1250"
+        }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #2C3E50;
+            --accent-color: #E74C3C;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: var(--white) !important;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-brand.logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color) !important;
+            text-decoration: none;
+        }
+
+        .navbar-brand.logo i {
+            margin-right: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .user-auth-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-color);
+            border: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary-custom:hover {
+            background: #E6C200;
+            color: var(--text-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-color);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #FFA500 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--white);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--white);
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb-section {
+            background: var(--bg-light);
+            padding: 1rem 0;
+            margin-top: 80px;
+        }
+
+        .breadcrumb-item a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--text-light);
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--white);
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .search-form {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #E9ECEF;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 2px solid #E9ECEF;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+        }
+
+        .search-btn {
+            background: var(--primary-color);
+            border: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .search-btn:hover {
+            background: #E6C200;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Enhanced Visual Effects */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #FFA500 50%, #FF8C00 100%);
+            position: relative;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Features Section */
+        .features-section {
+            background: var(--bg-light);
+            padding: 4rem 0;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--text-dark);
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--white);
+            padding: 4rem 0;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .testimonial-location {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #BDC3C7;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495E;
+            padding-top: 1rem;
+            text-align: center;
+            color: #BDC3C7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .search-form {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-nav {
+                margin-bottom: 1rem;
+            }
+            
+            .user-auth-section {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+            
+            .btn-primary-custom,
+            .btn-outline-custom {
+                width: 100%;
+                justify-content: center;
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .navbar-collapse {
+                padding: 1rem 0;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .search-form {
+                padding: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .feature-card {
+                margin-bottom: 1rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand.logo {
+                font-size: 1.5rem;
+            }
+            
+            .navbar-brand.logo i {
+                font-size: 1.2rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .btn-primary-custom,
+            .btn-outline-custom {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            
+            .search-form {
+                padding: 1rem;
+            }
+            
+            .hero-section {
+                padding: 100px 0 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand logo" href="/">
+                <i class="fas fa-home"></i>FindNearPg
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/search">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/faq">FAQ</a>
+                    </li>
+                </ul>
+                
+                <div class="user-auth-section">
+                    <a href="/Owner/signup" class="btn-primary-custom">
+                        <i class="fas fa-home"></i>Add Your Property
+                    </a>
+                    <a href="/user/login" class="btn-outline-custom">
+                        <i class="fas fa-arrow-right"></i>Login
+                    </a>
+                    <a href="/user/signup" class="btn-outline-custom">
+                        <i class="fas fa-user"></i>Sign Up
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-section">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/search">PG Accommodation</a></li>
+                    <li class="breadcrumb-item active">{{ city_name }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="row align-items-center">
+                    <div class="col-lg-7">
+                        <h1 class="hero-title">Find Near PG in {{ city_name }}</h1>
+                        <p class="hero-subtitle">Discover premium PG accommodations and verified paying guest houses in {{ city_name }}. Prime locations, modern amenities, and affordable prices for students and professionals.</p>
+                        
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <span class="stat-number">{{ property_count or '500+' }}</span>
+                                <span class="stat-label">Verified Properties</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Nearby Colleges</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">100+</span>
+                                <span class="stat-label">Corporate Offices</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">₹8,000</span>
+                                <span class="stat-label">Starting Price</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="search-form">
+                            <h4 class="mb-4 text-center">
+                                <i class="fas fa-search text-primary me-2"></i>
+                                Find Your Perfect PG
+                            </h4>
+                            <form action="/search" method="GET">
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fas fa-map-marker-alt me-2"></i>Location
+                                    </label>
+                                    <input type="text" class="form-control" name="location" value="{{ city_name }}" placeholder="Enter location">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fas fa-home me-2"></i>Accommodation Type
+                                    </label>
+                                    <select class="form-control" name="type">
+                                        <option value="">All Types</option>
+                                        <option value="PG">PG Accommodation</option>
+                                        <option value="Hostel">Student Hostel</option>
+                                        <option value="Apartment">Shared Apartment</option>
+                                        <option value="Independent Room">Independent Room</option>
+                                    </select>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-venus-mars me-2"></i>Gender
+                                            </label>
+                                            <select class="form-control" name="gender">
+                                                <option value="">Any Gender</option>
+                                                <option value="Male">Male Only</option>
+                                                <option value="Female">Female Only</option>
+                                                <option value="Unisex">Unisex</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-rupee-sign me-2"></i>Budget
+                                            </label>
+                                            <input type="number" class="form-control" name="price" placeholder="Max budget">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="search-btn">
+                                    <i class="fas fa-search me-2"></i> Search Properties
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose FindNearPg in {{ city_name }}?</h2>
+            <p class="section-subtitle">We make finding your perfect accommodation easy and hassle-free</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="feature-title">Verified Properties</h4>
+                        <p class="feature-description">All properties are personally verified by our team to ensure quality and safety standards.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4 class="feature-title">Prime Locations</h4>
+                        <p class="feature-description">Properties strategically located near colleges, offices, and transportation hubs.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h4 class="feature-title">Affordable Prices</h4>
+                        <p class="feature-description">Wide range of options to fit every budget, from basic to premium accommodations.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4 class="feature-title">24/7 Support</h4>
+                        <p class="feature-description">Round-the-clock customer support to help you with any queries or issues.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section" style="background: linear-gradient(135deg, var(--secondary-color) 0%, #34495E 100%); padding: 4rem 0; color: white;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">Ready to Find Your Perfect PG in {{ city_name }}?</h2>
+                    <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem;">Join thousands of students and professionals who have found their ideal accommodation through FindNearPg.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <a href="/search?location={{ city_name }}" class="btn-primary-custom" style="font-size: 1.2rem; padding: 1rem 2rem;">
+                        <i class="fas fa-search me-2"></i>Start Searching Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our Users Say</h2>
+            <p class="section-subtitle">Real experiences from students and professionals in {{ city_name }}</p>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Found my perfect PG through FindNearPg. The verification process gave me confidence, and the location is perfect for my college. The amenities are exactly as described!"</p>
+                        <div class="testimonial-author">Priya Sharma</div>
+                        <div class="testimonial-location">Student, {{ city_name }}</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"As a working professional, I needed something close to my office. FindNearPg helped me find a great PG within my budget. The commute time is just 15 minutes!"</p>
+                        <div class="testimonial-author">Rahul Kumar</div>
+                        <div class="testimonial-location">Software Engineer, {{ city_name }}</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"The customer support team was very helpful throughout the process. They even helped me negotiate the rent! Highly recommend for anyone looking for accommodation in {{ city_name }}."</p>
+                        <div class="testimonial-author">Anjali Patel</div>
+                        <div class="testimonial-location">Marketing Executive, {{ city_name }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5>FindNearPg</h5>
+                    <p>Your trusted partner for finding the perfect PG accommodation across India. We connect students and professionals with verified, affordable housing options.</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <p><a href="/">Home</a></p>
+                    <p><a href="/search">Search Properties</a></p>
+                    <p><a href="/about">About Us</a></p>
+                    <p><a href="/faq">FAQ</a></p>
+                </div>
+                <div class="footer-section">
+                    <h5>Popular Cities</h5>
+                    <p><a href="/pg-accommodation/delhi">PG in Delhi</a></p>
+                    <p><a href="/pg-accommodation/mumbai">PG in Mumbai</a></p>
+                    <p><a href="/pg-accommodation/bangalore">PG in Bangalore</a></p>
+                    <p><a href="/pg-accommodation/hyderabad">PG in Hyderabad</a></p>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-phone"></i> +91-9876543210</p>
+                    <p><i class="fas fa-envelope"></i> support@findnearpg.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> {{ city_name }}, India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FindNearPg. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

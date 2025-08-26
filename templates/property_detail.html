@@ -1,0 +1,4038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" 
+      content="script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.googletagservices.com; connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net;">
+    <!-- Primary Meta Tags -->
+    <title>{{ property.title }} - PG Accommodation in {{ property.location }} | FindNearPg</title>
+    <meta name="title" content="{{ property.title }} - PG Accommodation in {{ property.location }} | FindNearPg">
+    <meta name="description" content="Find {{ property.title }} PG accommodation in {{ property.location }}. {{ property.description[:150] if property.description else 'Verified PG accommodation with modern amenities, affordable pricing, and convenient location.' }} Book now on FindNearPg.">
+    <meta name="keywords" content="{{ property.title }}, PG accommodation {{ property.location }}, paying guest {{ property.location }}, student housing {{ property.location }}, verified PG, affordable accommodation, {{ property.location }} PG">
+    <meta name="author" content="FindNearPg">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://findnearpg.onrender.com/property/{{ property._id }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://findnearpg.onrender.com/property/{{ property._id }}">
+    <meta property="og:title" content="{{ property.title }} - PG Accommodation in {{ property.location }} | FindNearPg">
+    <meta property="og:description" content="Find {{ property.title }} PG accommodation in {{ property.location }}. {{ property.description[:150] if property.description else 'Verified PG accommodation with modern amenities, affordable pricing, and convenient location.' }} Book now on FindNearPg.">
+    <meta property="og:image" content="{{ property.images[0] if property.images else 'https://findnearpg.onrender.com/static/og-image.jpg' }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="FindNearPg">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://findnearpg.onrender.com/property/{{ property._id }}">
+    <meta property="twitter:title" content="{{ property.title }} - PG Accommodation in {{ property.location }} | FindNearPg">
+    <meta property="twitter:description" content="Find {{ property.title }} PG accommodation in {{ property.location }}. {{ property.description[:150] if property.description else 'Verified PG accommodation with modern amenities, affordable pricing, and convenient location.' }} Book now on FindNearPg.">
+    <meta property="twitter:image" content="{{ property.images[0] if property.images else 'https://findnearpg.onrender.com/static/og-image.jpg' }}">
+    
+    <!-- Structured Data for Property -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LodgingBusiness",
+        "name": "{{ property.title }}",
+        "description": "{{ property.description if property.description else 'PG accommodation with modern amenities and convenient location' }}",
+        "url": "https://findnearpg.onrender.com/property/{{ property._id }}",
+        "telephone": "{{ property.contact_info.phone if property.contact_info and property.contact_info.phone else '' }}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ property.location }}",
+            "addressLocality": "{{ property.location }}",
+            "addressCountry": "IN"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "{{ property.coordinates.lat if property.coordinates else '' }}",
+            "longitude": "{{ property.coordinates.lng if property.coordinates else '' }}"
+        },
+        "priceRange": "₹{{ property.price_range if property.price_range else '5000-15000' }}",
+        "amenityFeature": [
+            {% if property.amenities %}
+            {% for amenity in property.amenities %}
+            {
+                "@type": "LocationFeatureSpecification",
+                "name": "{{ amenity }}"
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+            {% else %}
+            {
+                "@type": "LocationFeatureSpecification",
+                "name": "WiFi"
+            }
+            {% endif %}
+        ],
+        "image": [
+            {% if property.images %}
+            {% for image in property.images %}
+            "{{ image }}"{% if not loop.last %},{% endif %}
+            {% endfor %}
+            {% else %}
+            "https://findnearpg.onrender.com/static/og-image.jpg"
+            {% endif %}
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "{{ property.rating if property.rating else '4.5' }}",
+            "reviewCount": "{{ property.review_count if property.review_count else '0' }}"
+        }
+    }
+    </script>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2919350397675296"
+     crossorigin="anonymous"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --primary: #ffc107;
+            --primary-dark: #e0a800;
+            --primary-light: #fff3cd;
+            --secondary: #000000;
+            --secondary-dark: #1a1a1a;
+            --accent: #ffc107;
+            --success: #00C851;
+            --warning: #ffc107;
+            --danger: #FF4444;
+            --light: #ffffff;
+            --dark: #000000;
+            --gray: #333333;
+            --light-gray: #f8f9fa;
+            --dark-gray: #1a1a1a;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            --gradient-primary: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+            --gradient-secondary: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            --gradient-hero: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 50%, #ffc107 100%);
+            --gradient-bg: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            --star-gold: #ffc107;
+            --star-gray: #e5e7eb;
+        }
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: var(--gradient-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+    
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Image Modal */
+        .image-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.93);
+            display: none;
+            align-items: center; justify-content: center;
+            z-index: 20000;
+        }
+        .image-modal.active { display: flex; }
+        .image-modal img {
+            max-width: 90vw;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            background: #222;
+        }
+        .image-modal-close {
+            position: absolute; top: 30px; right: 40px;
+            color: #fff;
+            font-size: 2.2rem;
+            background: rgba(0,0,0,0.5);
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            z-index: 20001;
+            border: none;
+            transition: background 0.2s;
+        }
+        .image-modal-close:hover { background: rgba(0,0,0,0.8); }
+
+        /* Back to Search Button (added/confirmed) */
+        .back-to-search {
+            background: var(--gradient-primary);
+            color: var(--dark);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(255,193,7,0.3);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+        .back-to-search:hover {
+            background: var(--primary-dark);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255,193,7,0.4);
+            text-decoration: none;
+        }
+        .back-to-search:focus {
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(255,193,7,0.25);
+        }
+        .back-to-search i {
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+        .back-to-search:hover i {
+            transform: translateX(-2px);
+        }
+
+        /* Hide back button on mobile */
+        @media (max-width: 768px) {
+            .back-to-search {
+                display: none;
+            }
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-bottom: 2px solid var(--primary);
+            overflow: visible !important;
+            position: relative;
+            z-index: 1000;
+        }
+    
+        .navbar-collapse {
+            overflow: visible !important;
+        }
+    
+        .d-flex {
+            overflow: visible !important;
+        }
+    
+        .navbar-brand.logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            font-family: 'Josefin Sans', sans-serif;
+            transition: var(--transition);
+        }
+    
+        .navbar-brand.logo:hover {
+            color: var(--secondary-dark);
+            transform: scale(1.02);
+        }
+    
+        .navbar-brand.logo i {
+            margin-right: 3px;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 36px;
+            text-shadow: 0 2px 4px rgba(255, 193, 7, 0.3);
+        }
+    
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+    
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary) !important;
+        }
+    
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+    
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+    
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Poppins', sans-serif;
+        }
+    
+        .btn-outline-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+    
+        .btn-outline-secondary:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+        }
+    
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--dark);
+            border: none;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+    
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
+        }
+    
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+    
+        .btn-secondary:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+    
+        /* Property Details Section */
+        .property-details-section {
+            padding: 60px 0;
+            background: white;
+        }
+    
+        .property-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    
+        .property-header {
+            margin-bottom: 30px;
+        }
+    
+        .property-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+    
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+    
+        .property-location i {
+            color: var(--primary);
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+    
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+    
+        .property-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+    
+        .rating-stars {
+            display: flex;
+            gap: 3px;
+        }
+    
+        .rating-stars i {
+            color: #ffc107;
+        }
+    
+        .rating-text {
+            font-weight: 600;
+        }
+    
+        .property-images {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 300px 150px;
+            gap: 12px;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Mobile Image Gallery */
+        .mobile-image-gallery {
+            display: none;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            scroll-behavior: auto; /* Changed from smooth to auto for faster response */
+            -webkit-overflow-scrolling: touch; /* iOS smooth scrolling */
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            will-change: scroll-position; /* Optimize for scrolling */
+        }
+
+        .mobile-image-gallery::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        .mobile-image-item {
+            display: inline-block;
+            width: 300px;
+            height: 400px;
+            margin-right: 15px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease; /* Reduced from 0.3s to 0.2s */
+            touch-action: pan-x; /* Changed to pan-x for better horizontal swiping */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            will-change: transform; /* Optimize for transforms */
+        }
+
+        .mobile-image-item:last-child {
+            margin-right: 0;
+        }
+
+        .mobile-image-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Mobile Gallery Scroll Indicators */
+        .mobile-image-gallery::before,
+        .mobile-image-gallery::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .mobile-image-gallery::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(255,255,255,0.8), transparent);
+        }
+
+        .mobile-image-gallery::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(255,255,255,0.8), transparent);
+        }
+
+
+
+        /* Dot Indicators */
+        .dot-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            padding: 10px;
+        }
+
+        .dot-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ddd;
+        }
+
+        .dot-indicator:hover {
+            background: #999;
+            transform: scale(1.2);
+        }
+
+        .dot-indicator.active {
+            background: #ffc107;
+            border-color: #e0a800;
+            transform: scale(1.3);
+        }
+    
+        .main-image {
+            grid-column: 1;
+            grid-row: span 2;
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px 0 0 16px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .main-image:hover {
+            transform: scale(1.02);
+        }
+    
+        .secondary-image {
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border-radius: 0;
+        }
+        
+        .secondary-image:hover {
+            transform: scale(1.05);
+        }
+    
+        .secondary-image:nth-child(3) {
+            border-radius: 0 16px 0 0;
+        }
+    
+        .secondary-image:nth-child(4) {
+            border-radius: 0 0 0 0;
+        }
+        
+        .secondary-image:nth-child(5) {
+            border-radius: 0 0 16px 0;
+        }
+    
+        .property-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+    
+        .property-description {
+            margin-bottom: 30px;
+        }
+    
+        .property-description h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+    
+        .property-description p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+    
+        .property-features {
+            margin-bottom: 30px;
+        }
+    
+        .features-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+    
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+    
+                .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-color: rgba(255, 193, 7, 0.3);
+        }
+
+        .feature-item i {
+            color: var(--primary);
+            font-size: 1.3rem;
+            background: rgba(255, 193, 7, 0.1);
+            padding: 8px;
+            border-radius: 8px;
+            min-width: 40px;
+            text-align: center;
+        }
+    
+        .property-amenities {
+            margin-bottom: 30px;
+        }
+    
+        .amenities-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+    
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+    
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--light-gray);
+            border-radius: 8px;
+        }
+    
+        .amenity-item i {
+            color: var(--primary);
+        }
+    
+        .property-rules {
+            margin-bottom: 30px;
+        }
+    
+        .rules-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+    
+        .rules-list {
+            list-style: none;
+        }
+    
+        .rules-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--gray);
+        }
+    
+        .rules-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+    
+        .property-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+    
+        .sidebar-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+    
+        .contact-card {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--primary);
+        }
+    
+        .contact-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+    
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+    
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    
+        .contact-item i {
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+    
+        .enquire-btn {
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+    
+        .enquire-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
+        }
+    
+        .book-btn {
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+    
+        .book-btn:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+    
+        .property-map {
+            height: 300px;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+    
+        .property-reviews {
+            margin-bottom: 30px;
+        }
+    
+        .reviews-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+    
+        .review-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+    
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+    
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+    
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+    
+        .reviewer-name {
+            font-weight: 700;
+        }
+    
+        .review-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+    
+        .review-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+    
+        .review-content {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+    
+        .add-review-btn {
+            background: var(--gradient-primary);
+            color: var(--dark);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+    
+        .add-review-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
+        }
+    
+        /* Similar Properties */
+        .similar-properties {
+            padding: 60px 0;
+            background: var(--light-gray);
+        }
+    
+        .similar-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: var(--dark);
+        }
+    
+        .properties-grid {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+        .prop-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            background: #fff;
+            overflow: hidden;
+            transition: .25s ease;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, .06);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .prop-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+        }
+        .prop-img {
+            height: 170px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+            background-color: #f8f9fa;
+        }
+        
+        .prop-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #f8f9fa 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f8f9fa 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #f8f9fa 75%), 
+                        linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            opacity: 0.3;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Only show pattern when no background image is set */
+        .prop-img[style*="background-image"]::before {
+            display: none;
+        }
+        @media (max-width: 992px) {
+            .properties-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .properties-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 20px;
+            }
+            .prop-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 480px) {
+            .properties-grid {
+                padding: 15px;
+            }
+        }
+        /* Single card centering for similar properties */
+        .properties-grid:has(.prop-card:only-child) {
+            grid-template-columns: 1fr;
+            max-width: 350px;
+        }
+        .properties-grid:has(.prop-card:only-child) .prop-card {
+            max-width: 350px;
+        }
+    
+        .rating-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            backdrop-filter: blur(5px);
+            z-index: 3;
+        }
+    
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 2px;
+        }
+    
+        .rating-stars i {
+            color: #ffc107;
+            font-size: 0.7rem;
+        }
+    
+        .rating-text {
+            font-size: 0.65rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+    
+        .prop-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+    
+        .prop-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin: 0 0 4px;
+        }
+    
+        .prop-loc {
+            font-size: .85rem;
+            color: #666;
+            margin-bottom: 6px;
+        }
+    
+        .prop-price {
+            font-weight: 700;
+            color: #bf8b00;
+            font-size: 1.1rem;
+        }
+    
+        .prop-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: .75rem;
+        }
+    
+        .prop-tag {
+            background: #f1f3f5;
+            border-radius: 4px;
+            padding: 3px 6px;
+        }
+    
+        .prop-btn {
+            display: block;
+            margin: 14px 0 4px;
+            background: var(--primary);
+            border: none;
+            color: #000;
+            padding: 14px;
+            font-size: .85rem;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: .25s ease;
+            margin-top: 10px;
+            width: 100%;
+            font-weight: 700;
+        }
+    
+        .prop-btn:hover {
+            background: var(--primary-dark);
+            color: #000;
+            text-decoration: none;
+        }
+    
+        /* Enhanced User Avatar Dropdown Styles */
+        .user-avatar-dropdown {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+    
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+            position: relative;
+            z-index: 1001;
+        }
+    
+        .user-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.5);
+        }
+    
+        .user-avatar.active {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.6);
+        }
+    
+        .user-avatar span {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+    
+        .user-name-display {
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1rem;
+            white-space: nowrap;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+    
+        .user-name-display:hover {
+            color: var(--primary);
+        }
+    
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 15px);
+            right: 0;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            min-width: 320px;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid var(--primary);
+            overflow: hidden;
+        }
+    
+        .user-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+    
+        .user-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid var(--primary);
+        }
+    
+        .user-info {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--light-gray);
+            background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+        }
+    
+        .user-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border: 4px solid var(--primary);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+        }
+    
+        .user-avatar-large span {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 2rem;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+    
+        .user-details h6 {
+            margin: 0 0 8px 0;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+    
+        .user-details p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+    
+        .dropdown-divider {
+            height: 2px;
+            background: var(--light-gray);
+            margin: 0;
+        }
+    
+        .dropdown-actions {
+            padding: 15px 0;
+            background: white;
+        }
+    
+        .dropdown-item {
+            width: 100%;
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            border-left: 4px solid transparent;
+        }
+    
+        .dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--dark);
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+    
+        .dropdown-item i {
+            color: var(--primary);
+            width: 20px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+    
+        /* Enhanced Change Password Modal */
+        .change-password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 11000;
+            animation: fadeIn 0.3s ease-out;
+            padding: 20px;
+        }
+    
+        .change-password-modal.active {
+            display: flex;
+        }
+    
+        .change-password-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid var(--primary);
+        }
+    
+        .change-password-header {
+            background: var(--gradient-primary);
+            padding: 25px;
+            text-align: center;
+            color: var(--dark);
+            position: relative;
+            border-radius: 17px 17px 0 0;
+        }
+    
+        .change-password-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+    
+        .change-password-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+    
+        .change-password-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+            z-index: 10;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+    
+        .change-password-close:hover {
+            background: rgba(0, 0, 0, 0.2);
+            transform: scale(1.1);
+        }
+    
+        .change-password-body {
+            padding: 30px 25px;
+        }
+    
+        .change-password-form .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+    
+        .change-password-form .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+    
+        .change-password-form .form-group label.required::after {
+            content: ' *';
+            color: var(--danger);
+        }
+    
+        .change-password-form .form-control {
+            width: 100%;
+            padding: 12px 50px 12px 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+    
+        .change-password-form .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.2);
+            transform: translateY(-1px);
+        }
+    
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+    
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+    
+        .password-strength {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+    
+        .password-strength.weak {
+            color: #dc2626;
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+        }
+    
+        .password-strength.medium {
+            color: #d97706;
+            background: #fef3c7;
+            border-left: 4px solid #d97706;
+        }
+    
+        .password-strength.strong {
+            color: #059669;
+            background: #d1fae5;
+            border-left: 4px solid #059669;
+        }
+    
+        .change-password-form .btn {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+    
+        .change-password-options {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+    
+        .change-password-options::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--light-gray);
+        }
+    
+        .change-password-options span {
+            background: white;
+            padding: 0 20px;
+            color: var(--gray);
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+    
+                /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            position: relative;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+    
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+    
+        .footer-description {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+    
+        .heart-icon {
+            color: #ff6b6b;
+        }
+    
+        .footer-links {
+            list-style: none;
+        }
+    
+                .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+    
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+    
+        .footer-links a i {
+            width: 20px;
+            color: var(--accent);
+        }
+    
+        .footer-col .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+        }
+    
+        .footer-col .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+    
+                .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+    
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+    
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+    
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+        }
+    
+        .newsletter-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+    
+        .newsletter-form button:hover {
+            background: var(--primary);
+        }
+    
+        .copyright {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+    
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .property-content {
+                grid-template-columns: 1fr;
+            }
+    
+            .property-sidebar {
+                position: static;
+                margin-top: 40px;
+            }
+    
+                        .property-images {
+                display: none;
+            }
+
+            .mobile-image-gallery {
+                display: block;
+                padding: 0 10px;
+            }
+            
+            .gallery-nav {
+                display: flex;
+            }
+        }
+    
+        @media (max-width: 768px) {
+            /* Navigation Styles */
+            .navbar {
+                padding: 10px 0;
+            }
+
+            .navbar-toggler {
+                padding: 8px 12px;
+                border-radius: 8px;
+                border: 1px solid var(--light-gray);
+                background: white;
+                transition: var(--transition);
+            }
+
+            .navbar-toggler:focus {
+                box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+            }
+
+            .navbar-toggler:hover {
+                background: var(--primary-light);
+                border-color: var(--primary);
+            }
+
+            .navbar-nav {
+                background: white;
+                border-radius: 12px;
+                padding: 15px;
+                margin-top: 15px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                border: 1px solid var(--light-gray);
+            }
+
+            .navbar-nav .nav-item {
+                margin: 4px 0;
+            }
+
+            .navbar-nav .nav-link {
+                border-radius: 8px;
+                margin: 2px 0;
+                font-weight: 600;
+                font-size: 0.95rem;
+                padding: 10px 15px;
+                color: var(--dark);
+                transition: var(--transition);
+            }
+
+            .navbar-nav .nav-link:hover,
+            .navbar-nav .nav-link.active {
+                background: var(--primary-light);
+                color: var(--dark);
+                transform: translateX(5px);
+            }
+
+            .navbar .d-flex {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+                margin-top: 12px;
+                align-items: center;
+            }
+
+            .navbar .d-flex .user-auth-section {
+                display: flex;
+                gap: 8px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .navbar .d-flex .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 10px 16px;
+                font-size: 0.9rem;
+                border-radius: 8px;
+                font-weight: 500;
+            }
+
+            .navbar .d-flex .btn-outline-secondary,
+            .navbar .d-flex .btn-primary {
+                width: calc(50% - 4px);
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+
+            .navbar .d-flex .btn-secondary {
+                background: var(--secondary);
+                color: white;
+                border: none;
+            }
+
+            .navbar .d-flex .btn-outline-secondary {
+                background: white;
+                color: var(--primary);
+                border: 1px solid var(--primary);
+            }
+
+            .navbar .d-flex .btn-primary {
+                background: var(--primary);
+                color: var(--dark);
+                border: none;
+            }
+
+            .user-name-display {
+                display: inline !important;
+                font-size: 0.9rem;
+                max-width: 100px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .user-avatar-dropdown {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .user-dropdown {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.95);
+                min-width: 280px;
+                max-width: 90vw;
+                right: auto;
+            }
+
+            .user-dropdown.active {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .user-dropdown::before {
+                display: none;
+            }
+
+            /* Property Layout Styles */
+            .property-details-section {
+                padding: 30px 0;
+                background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            }
+
+            .property-container {
+                padding: 0 20px;
+                max-width: 100%;
+            }
+
+            .property-header {
+                text-align: center;
+                margin-bottom: 30px;
+                background: white;
+                padding: 25px 20px;
+                border-radius: 16px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                border: 1px solid rgba(255, 193, 7, 0.1);
+            }
+
+            .property-title {
+                font-size: 1.8rem;
+                margin-bottom: 12px;
+                color: var(--dark);
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
+            .property-location {
+                justify-content: center;
+                margin-bottom: 15px;
+                font-size: 1rem;
+                gap: 8px;
+                color: var(--gray);
+                font-weight: 500;
+            }
+            
+            .property-location i {
+                color: var(--primary);
+                flex-shrink: 0;
+                font-size: 1.1rem;
+            }
+
+            .property-price {
+                font-size: 1.5rem;
+                margin-bottom: 18px;
+                color: var(--primary-dark);
+                font-weight: 700;
+            }
+
+            .property-rating {
+                justify-content: center;
+                margin-bottom: 25px;
+                background: rgba(255, 193, 7, 0.1);
+                padding: 12px 20px;
+                border-radius: 12px;
+                border: 1px solid rgba(255, 193, 7, 0.2);
+            }
+
+            /* Image Gallery Styles */
+            .property-images {
+                display: none;
+            }
+
+            .mobile-image-gallery {
+                display: block;
+                margin-bottom: 25px;
+            }
+
+            .mobile-image-item {
+                width: 260px;
+                height: 180px;
+            }
+
+            /* Content Sections */
+            .property-features,
+            .property-amenities,
+            .property-rules,
+            .property-map,
+            .property-reviews {
+                margin-bottom: 30px;
+                background: white;
+                padding: 25px 20px;
+                border-radius: 16px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                border: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .property-features h3,
+            .property-amenities h3,
+            .property-rules h3,
+            .property-map h3,
+            .property-reviews h3 {
+                font-size: 1.4rem;
+                font-weight: 700;
+                color: var(--dark);
+                margin-bottom: 20px;
+                padding-bottom: 12px;
+                border-bottom: 2px solid var(--primary-light);
+                position: relative;
+            }
+
+            .property-features h3::after,
+            .property-amenities h3::after,
+            .property-rules h3::after,
+            .property-map h3::after,
+            .property-reviews h3::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 0;
+                width: 60px;
+                height: 2px;
+                background: var(--primary);
+            }
+
+            .features-grid, .amenities-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .similar-title {
+                font-size: 1.8rem;
+            }
+
+            /* Back Button Styles */
+            .back-to-search {
+                margin-bottom: 25px;
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+
+            /* Tablet Map Styles */
+            .property-map {
+                height: auto;
+                min-height: 380px;
+            }
+
+            #mapContainer {
+                height: 380px !important;
+            }
+
+            #mapFallback {
+                padding: 30px 20px !important;
+            }
+        }
+    
+        @media (max-width: 576px) {
+            .user-name-display {
+                font-size: 0.85rem;
+                max-width: 80px;
+            }
+
+            .navbar .d-flex .btn-outline-secondary,
+            .navbar .d-flex .btn-primary {
+                width: calc(50% - 4px);
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Property Layout Styles */
+            .property-details-section {
+                padding: 20px 0;
+                background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            }
+
+            .property-container {
+                padding: 0 15px;
+                max-width: 100%;
+            }
+
+            .property-header {
+                margin-bottom: 25px;
+                background: white;
+                padding: 20px 15px;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+                border: 1px solid rgba(255, 193, 7, 0.1);
+            }
+
+            .property-title {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+                color: var(--dark);
+                font-weight: 700;
+                line-height: 1.2;
+            }
+
+            .property-location {
+                margin-bottom: 12px;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                justify-content: center;
+                color: var(--gray);
+                font-weight: 500;
+            }
+            
+            .property-location i {
+                color: var(--primary);
+                flex-shrink: 0;
+                font-size: 0.9rem;
+            }
+
+            .property-price {
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+                color: var(--primary-dark);
+                font-weight: 700;
+            }
+
+            .property-rating {
+                margin-bottom: 20px;
+                background: rgba(255, 193, 7, 0.1);
+                padding: 10px 15px;
+                border-radius: 10px;
+                border: 1px solid rgba(255, 193, 7, 0.2);
+            }
+
+            /* Image Gallery Styles */
+            .mobile-image-gallery {
+                margin-bottom: 20px;
+            }
+
+            .mobile-image-item {
+                width: 240px;
+                height: 160px;
+            }
+
+            /* Content Sections */
+            .property-features,
+            .property-amenities,
+            .property-rules,
+            .property-map,
+            .property-reviews {
+                margin-bottom: 25px;
+                background: white;
+                padding: 20px 15px;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+                border: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .property-features h3,
+            .property-amenities h3,
+            .property-rules h3,
+            .property-map h3,
+            .property-reviews h3 {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: var(--dark);
+                margin-bottom: 18px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid var(--primary-light);
+                position: relative;
+            }
+
+            .property-features h3::after,
+            .property-amenities h3::after,
+            .property-rules h3::after,
+            .property-map h3::after,
+            .property-reviews h3::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 0;
+                width: 50px;
+                height: 2px;
+                background: var(--primary);
+            }
+
+            .features-grid, .amenities-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .similar-title {
+                font-size: 1.5rem;
+            }
+
+            /* Back Button Styles */
+            .back-to-search {
+                margin-bottom: 20px;
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+
+            /* Mobile Map Styles */
+            .property-map {
+                height: auto;
+                min-height: 400px;
+            }
+
+            #mapContainer {
+                height: 400px !important;
+            }
+
+            #mapFallback {
+                padding: 20px 15px !important;
+            }
+
+            #mapFallback .btn {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin-bottom: 10px !important;
+            }
+
+            /* Mobile Footer Optimizations */
+            footer {
+                padding: 40px 0 15px;
+            }
+
+            .footer-container {
+                gap: 25px;
+                padding: 0 15px;
+            }
+
+            .footer-col h3 {
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+
+            .footer-links li {
+                margin-bottom: 8px;
+            }
+
+            .footer-links a {
+                font-size: 0.9rem;
+                gap: 6px;
+            }
+
+            .social-links {
+                gap: 10px;
+                margin-top: 12px;
+            }
+
+            .social-links a {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .copyright {
+                margin: 30px auto 0;
+                padding-top: 15px;
+                font-size: 0.8rem;
+            }
+        }
+    
+        /* Toast Notification Styles - High Priority */
+        .custom-toast-container {
+            z-index: 99999 !important;
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+        }
+    
+        /* SweetAlert2 Toast Override */
+        .swal2-container.swal2-toast {
+            z-index: 99999 !important;
+            position: fixed !important;
+        }
+    
+        .swal2-toast {
+            z-index: 99999 !important;
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            max-width: 350px !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+        }
+    
+        .swal2-toast .swal2-title {
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            margin: 0 !important;
+            line-height: 1.4 !important;
+        }
+
+        .img-loading {
+            background: #f8f9fa url('/static/loading.gif') center center no-repeat;
+            min-height: 200px;
+        }
+        .img-error {
+            background: #f8d7da url('/static/image-not-found.png') center center no-repeat;
+            min-height: 200px;
+        }
+        .properties-grid.single-card {
+            max-width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            grid-template-columns: 1fr;
+        }
+    </style>
+</head>
+{% set main_img_url = property.image_urls[0] if property.image_urls and property.image_urls[0] else None %}
+{% set main_img_style = 'background: none; position: relative;' %}
+{% if main_img_url %}
+    {% set main_img_style = 'background-image: url(\'' ~ main_img_url ~ '\'); position: relative;' %}
+{% endif %}
+{% set secondary_images = property.image_urls if property.image_urls else [] %}
+<body>
+
+<!-- Header -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a href="/" class="navbar-brand logo">
+                <i class="fas fa-home"></i>
+                FindNearPg
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/search">Properties</a>
+                    </li>
+                   
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about">About Us</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex gap-2">
+                    <a href="/Owner/login" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-home"></i> Add Your Property
+                    </a>
+                    
+                    <!-- User Authentication Section -->
+                    <div class="user-auth-section" id="userAuthSection">
+                        <a href="/user/login" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        <a href="/user/signup" class="btn btn-primary btn-sm">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </a>
+                    </div>
+                    
+                    <!-- Enhanced User Profile Section -->
+                    <div class="user-profile-section" id="userProfileSection" style="display: none;">
+                        <div class="user-avatar-dropdown">
+                            <div class="user-avatar" id="userAvatar">
+                                <span id="userAvatarText"></span>
+                            </div>
+                            <span class="user-name-display" id="userNameDisplay"></span>
+                            
+                            <!-- Enhanced Dropdown Menu -->
+                            <div class="user-dropdown" id="userDropdown">
+                                <div class="user-info">
+                                    <div class="user-avatar-large" id="userAvatarLarge">
+                                        <span id="userAvatarLargeText"></span>
+                                    </div>
+                                    <div class="user-details">
+                                        <h6 id="userNameDropdown"></h6>
+                                        <p id="userEmailDropdown"></p>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="dropdown-actions">
+                                    <button class="dropdown-item" onclick="showChangePasswordModal()">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </button>
+                                    <button class="dropdown-item" onclick="userLogout()">
+                                        <i class="fas fa-sign-out-alt"></i> Logout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Property Details Section -->
+<section class="property-details-section">
+    <div class="property-container">
+        <!-- Back to Search Button -->
+        <button class="back-to-search" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> Back to Search
+        </button>
+
+        <div class="property-header">
+            <h1 class="property-title">{{ property.title or "Premium PG Accommodation" }}</h1>
+            <div class="property-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>{{ property.location or "City Center" }}{% if property.location and property.city %}, {% endif %}{{ property.city|title }}</span>
+            </div>
+            <div class="property-price">₹{{ "{:,}".format(property.price|int) if property.price else "0" }} / month</div>
+            <div class="property-rating">
+                <div class="rating-stars">
+                    {% set rating = property.average_rating|default(0)|float %}
+                    {% for i in range(5) %}
+                        {% if rating >= i + 1 %}
+                            <i class="fas fa-star" style="color: #ffc107;"></i>
+                        {% elif rating > i %}
+                            <i class="fas fa-star-half-alt" style="color: #ffc107;"></i>
+                        {% else %}
+                            <i class="fas fa-star" style="color: #e5e7eb;"></i>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="rating-text">{{ property.average_rating|default(0)|round(1) }} ({{ property.total_reviews|default(0) }} reviews)</div>
+            </div>
+        </div>
+
+        <!-- Property Images with Full Screen Capability -->
+        <div class="property-images" id="propertyImagesGallery">
+            {% set imgs = property.image_urls if property.image_urls else [] %}
+            {% if imgs|length > 0 %}
+                <div class="main-image clickable-image" style="background-image:url('{{ imgs[0] }}');position:relative;" data-src="{{ imgs[0] }}"></div>
+                {% for i in range(1, imgs|length) %}
+                    {% if imgs|length > i %}
+                        <div class="secondary-image clickable-image" style="background-image:url('{{ imgs[i] }}');position:relative;" data-src="{{ imgs[i] }}"></div>
+                    {% else %}
+                        <div class="secondary-image" style="background: none; position:relative;"><div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f8d7da;color:#721c24;font-weight:600;font-size:1.1rem;">Image Not Found</div></div>
+                    {% endif %}
+                {% endfor %}
+                {% if imgs|length < 5 %}
+                    {% for i in range(imgs|length, 5) %}
+                        <div class="secondary-image" style="background: none; position:relative;"><div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f8d7da;color:#721c24;font-weight:600;font-size:1.1rem;">Image Not Found</div></div>
+                    {% endfor %}
+                {% endif %}
+            {% else %}
+                <div class="main-image" style="background: none; position:relative;"><div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f8d7da;color:#721c24;font-weight:600;font-size:1.1rem;">Image Not Found</div></div>
+                {% for i in range(4) %}
+                    <div class="secondary-image" style="background: none; position:relative;"><div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f8d7da;color:#721c24;font-weight:600;font-size:1.1rem;">Image Not Found</div></div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Mobile Image Gallery (Horizontal Scroll) -->
+        <div class="mobile-image-gallery" id="mobileImageGallery">
+            {% if imgs|length > 0 %}
+                {% for i in range(imgs|length) %}
+                    <div class="mobile-image-item clickable-image" style="background-image:url('{{ imgs[i] }}');" data-src="{{ imgs[i] }}" data-index="{{ i }}"></div>
+                {% endfor %}
+            {% else %}
+                <div class="mobile-image-item" style="background: #f8d7da; display: flex; align-items: center; justify-content: center; color: #721c24; font-weight: 600; font-size: 1.1rem;">No Images Available</div>
+            {% endif %}
+        </div>
+
+        <!-- Dot Indicators -->
+        {% if imgs|length > 1 %}
+            <div class="dot-indicators" id="dotIndicators">
+                {% for i in range(imgs|length) %}
+                    <div class="dot-indicator {% if i == 0 %}active{% endif %}" onclick="scrollToImage({{ i }})" data-index="{{ i }}"></div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="property-content">
+            <div class="property-main">
+                <!-- Property Description -->
+                <div class="property-description">
+                    <h3>Description</h3>
+                    <p>{{ property.description or "This premium PG accommodation offers comfortable living spaces with all modern amenities. Located in a prime location with easy access to public transportation, shopping centers, and educational institutions." }}</p>
+                </div>
+
+                <!-- Property Features from Backend -->
+                <div class="property-features">
+                    <h3>Features</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-home"></i>
+                            <span>{{ property.type|title or "PG" }}</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-users"></i>
+                            <span>
+                                {% if property.room_sharing is iterable and property.room_sharing is not string %}
+                                    {{ property.room_sharing | join(', ') }} Sharing
+                                {% else %}
+                                    {{ property.room_sharing or "Single" }} Sharing
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-venus-mars"></i>
+                            <span>{{ property.gender_preference|title or "Any" }} Only</span>
+                        </div>
+                        {% if property.floor %}
+                        <div class="feature-item">
+                            <i class="fas fa-building"></i>
+                            <span>{{ property.floor }} Floor</span>
+                        </div>
+                        {% endif %}
+                        {% if property.room_size %}
+                        <div class="feature-item">
+                            <i class="fas fa-ruler-combined"></i>
+                            <span>{{ property.room_size }} sq.ft</span>
+                        </div>
+                        {% endif %}
+                        <div class="feature-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Available Immediately</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facilities Section (shows all facility booleans with relevant icons) -->
+                <div class="property-amenities">
+                    <h3>Facilities</h3>
+                    <div class="amenities-grid">
+                        {% set all_facilities = [
+                            ('Meals Included', 'meals_included', 'fa-utensils'),
+                            ('Attached Bathroom', 'attached_bathroom', 'fa-bath'),
+                            ('WiFi', 'wifi', 'fa-wifi'),
+                            ('AC', 'ac', 'fa-snowflake'),
+                            ('Parking', 'parking', 'fa-car'),
+                            ('Laundry', 'laundry', 'fa-tshirt'),
+                            ('Security', 'security', 'fa-shield-alt'),
+                            ('Gym', 'gym', 'fa-dumbbell'),
+                            ('CCTV', 'cctv', 'fa-video'),
+                            ('Housekeeping', 'cleaning', 'fa-broom'),
+                            ('Power Backup', 'power_backup', 'fa-bolt'),
+                            ('Water Supply', 'water_supply', 'fa-tint')
+                        ] %}
+                        {% for label, key, icon in all_facilities %}
+                            {% if property[key] == True %}
+                            <div class="amenity-item">
+                                <i class="fas {{ icon }}" style="color: #ffc107; font-size: 1.2rem;"></i>
+                                <span>{{ label }}</span>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                        {% if not property.meals_included and not property.attached_bathroom and not property.wifi and not property.ac and not property.parking and not property.laundry and not property.security and not property.gym and not property.cctv and not property.cleaning and not property.power_backup and not property.water_supply %}
+                            <div class="amenity-item">
+                                <i class="fas fa-info-circle" style="color: #6c757d; font-size: 1.2rem;"></i>
+                                <span>No facilities specified</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- House Rules from Backend -->
+                <div class="property-rules">
+                    <h3>House Rules</h3>
+                    <ul class="rules-list">
+                        {% if property.house_rules and property.house_rules|length > 0 %}
+                            {% set rule_mapping = {
+                                'rule-no-smoking': 'No smoking inside the rooms',
+                                'rule-no-guests': 'No outside guests allowed after 10 PM',
+                                'rule-cleanliness': 'Maintain cleanliness in common areas',
+                                'rule-no-music': 'No loud music after 11 PM',
+                                'rule-kitchen': 'Kitchen usage timings: 7 AM - 10 PM',
+                                'rule-rent': 'Monthly rent payment in advance'
+                            } %}
+                            {% for rule in property.house_rules %}
+                            <li>
+                                {% if rule in rule_mapping %}
+                                    <i class="fas fa-check" style="color: #00C851; margin-right: 8px;"></i>{{ rule_mapping[rule] }}
+                                {% elif rule.startswith('rule-custom-') %}
+                                    <i class="fas fa-check" style="color: #00C851; margin-right: 8px;"></i>{{ rule[12:] if rule|length > 12 else 'Custom rule' }}
+                                {% else %}
+                                    <i class="fas fa-check" style="color: #00C851; margin-right: 8px;"></i>{{ rule }}
+                                {% endif %}
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                            <li><i class="fas fa-info-circle" style="color: #6c757d; margin-right: 8px;"></i>No house rules specified.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <!-- Property Map -->
+                <div class="property-map">
+                    {% set map_address = [property.address, property.location, property.city, property.state]|select|join(', ') %}
+                    <div style="font-size:0.95rem;color:#888;margin-bottom:6px;">Map search address: <span style="color:#333;font-weight:600;">{{ map_address if map_address else (property.location ~ ', ' ~ property.city) }}</span></div>
+                    <div id="mapContainer" style="position: relative; width: 100%; height: 350px; background: #ffffff; border: 1px solid #e9ecef; border-radius: 12px; overflow: hidden;">
+                        <div id="mapFallback" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px;">
+                            <div style="max-width: 400px; width: 100%;">
+                                <div style="background: var(--primary-light); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                                    <i class="fas fa-map-marker-alt" style="font-size: 2.5rem; color: var(--primary);"></i>
+                                </div>
+                                <h5 style="text-align: center; margin-bottom: 15px; color: var(--dark); font-weight: 600; font-size: 1.2rem;">Property Location</h5>
+                                <p style="margin-bottom: 25px; color: #555; text-align: center; line-height: 1.5; font-size: 1rem;">{{ map_address if map_address else (property.location ~ ', ' ~ property.city) }}</p>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                                    <a href="https://maps.google.com/maps?q={{ map_address|urlencode if map_address else (property.location ~ ',' ~ property.city)|urlencode }}" target="_blank" class="btn btn-primary" style="text-decoration: none; width: 100%; max-width: 280px; text-align: center; padding: 12px 16px; font-weight: 500; border-radius: 6px; transition: all 0.2s ease;">
+                                        <i class="fas fa-map" style="margin-right: 6px;"></i> View on Google Maps
+                                    </a>
+                                    <a href="https://www.google.com/maps/dir//{{ map_address|urlencode if map_address else (property.location ~ ',' ~ property.city)|urlencode }}" target="_blank" class="btn btn-outline-secondary" style="text-decoration: none; width: 100%; max-width: 280px; text-align: center; padding: 12px 16px; font-weight: 500; border-radius: 6px; transition: all 0.2s ease; border: 1px solid #dee2e6; color: #6c757d; background: transparent;">
+                                        <i class="fas fa-directions" style="margin-right: 6px;"></i> Get Directions
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Reviews Section (restored) -->
+                <div class="property-reviews">
+                    <h3>Reviews (<span id="reviewCount">{{ property.total_reviews|default(0) }}</span>)</h3>
+                    {% if session['user_id'] %}
+                    <div id="writeReviewSection" style="background: var(--primary-light); padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 2px solid var(--primary);">
+                        <h4 style="text-align: center; margin-bottom: 20px;"><i class="fas fa-star"></i> Write a Review</h4>
+                        <form id="reviewForm" method="POST" action="/submit_review">
+                            <input type="hidden" name="property_id" value="{{ property._id }}">
+                            <div style="display: flex; justify-content: center; gap: 5px; margin-bottom: 20px;" id="ratingInput">
+                                {% for i in range(1, 6) %}
+                                    <i class="fas fa-star rating-star" data-rating="{{ i }}" style="font-size: 2rem; color: #e5e7eb; cursor: pointer; transition: all 0.3s ease;"></i>
+                                {% endfor %}
+                                <input type="hidden" name="rating" id="ratingValue" value="0">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark);">Review Title *</label>
+                                <input type="text" name="title" id="reviewTitle" style="width: 100%; padding: 12px; border: 2px solid var(--light-gray); border-radius: 8px;" placeholder="e.g., Great place to stay!" required>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark);">Your Review *</label>
+                                <textarea name="comment" id="reviewComment" rows="4" style="width: 100%; padding: 12px; border: 2px solid var(--light-gray); border-radius: 8px;" placeholder="Share your experience about this property..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-weight: 700;">
+                                <i class="fas fa-paper-plane"></i> Submit Review
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                    <div id="reviewsList">
+                        {% if property.reviews and property.reviews|length > 0 %}
+                            {% for review in property.reviews %}
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="reviewer">
+                                        <div class="reviewer-avatar">{{ review.user_name[0] if review.user_name else 'U' }}</div>
+                                        <div>
+                                            <div class="reviewer-name">{{ review.user_name or "Anonymous User" }}</div>
+                                            <div class="review-date">{{ review.created_at.strftime('%B %d, %Y') if review.created_at else "Recent" }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="review-rating">
+                                        {% set rating = review.rating|default(0)|float %}
+                                        {% for i in range(5) %}
+                                            {% if rating >= i + 1 %}
+                                                <i class="fas fa-star" style="color: #ffc107;"></i>
+                                            {% elif rating > i %}
+                                                <i class="fas fa-star-half-alt" style="color: #ffc107;"></i>
+                                            {% else %}
+                                                <i class="fas fa-star" style="color: #e5e7eb;"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <span>{{ review.rating|default(0) }}</span>
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    <h6 style="margin: 10px 0 5px 0; font-weight: 600;">{{ review.title or "Great Experience" }}</h6>
+                                    <p>{{ review.comment or "Great place to stay. Highly recommended!" }}</p>
+                                    {% if review.owner_reply %}
+                                    <div style="margin-top: 15px; padding: 15px; background: var(--primary-light); border-left: 4px solid var(--primary); border-radius: 8px;">
+                                        <strong>Owner's Reply:</strong>
+                                        <p style="margin: 5px 0 0 0;">{{ review.owner_reply }}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="review-card">
+                                <div class="review-content" style="text-align: center; padding: 40px;">
+                                    <i class="fas fa-star" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                                    <h5>No reviews yet</h5>
+                                    <p>Be the first to review this property!</p>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                <!-- End Property Reviews Section -->
+            </div>
+
+            <!-- Property Sidebar -->
+            <div class="property-sidebar">
+                <h3 class="sidebar-title">Contact Owner</h3>
+                <div class="contact-card">
+                    {% if session['user_id'] %}
+                        <div class="contact-name">{{ property.owner_name or "Property Owner" }}</div>
+                        <div class="contact-info">
+                                                          <div class="contact-item">
+                                  <i class="fas fa-phone"></i>
+                                  <span>{{ '+91' + (property.contact_number or 'XXXXX XXXXX') }}</span>
+                              </div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>{{ property.owner_email or 'owner@example.com' }}</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Available 9 AM - 9 PM</span>
+                            </div>
+                        </div>
+                        <div id="contactUnlocked">
+                            <a href="tel:{{ '+91' + (property.contact_number or '') }}" class="btn enquire-btn" {% if not property.contact_number %}onclick="showNotification('Owner contact number not available', 'warning'); return false;"{% endif %}>
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
+                            <a href="https://wa.me/{{ '+91' + (property.owner_whatsapp or property.contact_number or '') }}" target="_blank" class="btn book-btn" {% if not property.owner_whatsapp and not property.contact_number %}onclick="showNotification('Owner contact number not available', 'warning'); return false;"{% endif %}>
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                        <div id="contactFormSection" style="background: var(--light-gray); border-radius: 12px; padding: 20px; margin-top: 20px; border: 2px solid var(--primary-light);">
+                            <h5 style="margin-bottom: 15px; text-align: center;">Send Message</h5>
+                            <form id="contactForm">
+                                <div style="margin-bottom: 15px;">
+                                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark);">Message *</label>
+                                    <textarea id="contactMessage" rows="3" style="width: 100%; padding: 12px; border: 2px solid var(--light-gray); border-radius: 8px;" placeholder="I'm interested in this property..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px; font-weight: 700;">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <div class="contact-locked" style="text-align:center; padding: 30px 0;">
+                            <i class="fas fa-lock fa-2x" style="color:#ffc107;"></i>
+                            <div style="margin-top:10px; font-weight:600;">Please login to view owner contact details</div>
+                        </div>
+                        <a href="#" class="btn enquire-btn" onclick="showLoginPrompt()" style="opacity: 0.5; cursor: not-allowed;">
+                            <i class="fas fa-phone"></i> Call Now
+                        </a>
+                        <a href="#" class="btn book-btn" onclick="showLoginPrompt()" style="opacity: 0.5; cursor: not-allowed;">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    {% endif %}
+                </div>
+                
+                <div class="property-highlights">
+                    <h3 class="sidebar-title">Quick Facts</h3>
+                    <div class="feature-item">
+                        <i class="fas fa-home"></i>
+                        <span>Property Type: {{ property.type|title or "PG" }}</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <span>Room Sharing: 
+                            {% if property.room_sharing is iterable and property.room_sharing is not string %}
+                                {{ property.room_sharing|join(', ') }}
+                            {% else %}
+                                {{ property.room_sharing or "Single" }}
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-venus-mars"></i>
+                        <span>Gender: {{ property.gender_preference|title or "Any" }} Only</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Available: Immediately</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enhanced Similar Properties -->
+<section class="similar-properties">
+    <div class="property-container">
+        <h2 class="similar-title">Similar Properties</h2>
+        <div class="properties-grid" id="similarPropertiesGrid">
+            {% if similar_properties and similar_properties|length > 0 %}
+                {% for prop in similar_properties %}
+                {% set prop_img_url = prop.image_url or 'https://images.unsplash.com/photo-1613977257363-707ba9348227' %}
+                <div class="prop-card">
+                    <div class="prop-img" style="background-image: url('{{ prop_img_url }}');">
+                        <div class="rating-overlay">
+                            <div class="rating-stars">
+                                {% set prop_rating = prop.average_rating|default(0)|float %}
+                                {% for i in range(5) %}
+                                    {% if prop_rating >= i + 1 %}
+                                        <i class="fas fa-star" style="color: #ffc107;"></i>
+                                    {% elif prop_rating > i %}
+                                        <i class="fas fa-star-half-alt" style="color: #ffc107;"></i>
+                                    {% else %}
+                                        <i class="fas fa-star" style="color: #e5e7eb;"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <div class="rating-text">{{ prop_rating|round(1) }} ({{ prop.total_reviews|default(0) }} reviews)</div>
+                        </div>
+                    </div>
+                    <div class="prop-body">
+                        <div class="prop-title">{{ prop.title or "Premium PG" }}</div>
+                        <div class="prop-loc">
+                            <i class="fas fa-map-marker-alt text-warning me-1"></i>
+                            {{ prop.location }}, {{ prop.city|title }}
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="prop-price">₹{{ "{:,".format(prop.price|int) if prop.price else "0" }} / month</span>
+                            <span class="badge bg-light text-dark">{{ prop.type|title }}</span>
+                        </div>
+                        <div class="prop-tags">
+                            <span class="prop-tag"><i class="fas fa-bed"></i> {{ prop.room_sharing or "Single" }}</span>
+                            <span class="prop-tag">
+                                {% if prop.gender_preference == 'male' %}
+                                    <i class="fas fa-mars" style="color: #000000;"></i> Male
+                                {% elif prop.gender_preference == 'female' %}
+                                    <i class="fas fa-venus" style="color: #e91e63;"></i> Female
+                                {% else %}
+                                    <i class="fas fa-venus-mars" style="color: #666;"></i> Any
+                                {% endif %}
+                            </span>
+                            {% if prop.wifi %}<span class="prop-tag"><i class="fas fa-wifi"></i> Wi-Fi</span>{% endif %}
+                            {% if prop.meals_included %}<span class="prop-tag"><i class="fas fa-utensils"></i> Meals</span>{% endif %}
+                        </div>
+                        {% if prop._id and prop._id not in ['null', ''] %}
+                            <a href="/property/{{ prop._id }}" class="prop-btn property-link">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>
+                        {% else %}
+                            <span class="prop-btn disabled" style="opacity:0.5;cursor:not-allowed;">No Details</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Full Screen Image Modal -->
+<div id="imageModal" class="image-modal">
+    <div class="image-modal-close" onclick="closeImageModal()">
+        <i class="fas fa-times"></i>
+    </div>
+    <img id="modalImage" src="" alt="Property Image">
+</div>
+
+<!-- Enhanced Change Password Modal -->
+<div id="changePasswordModal" class="change-password-modal">
+    <div class="change-password-content">
+        <button class="change-password-close" onclick="closeChangePasswordModal()">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="change-password-header">
+            <h3><i class="fas fa-key"></i> Change Password</h3>
+            <p>Update your account password securely</p>
+        </div>
+        
+        <div class="change-password-body">
+            <form id="changePasswordForm" class="change-password-form">
+                <div class="form-group">
+                    <label for="currentPassword" class="required">Current Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="currentPassword" class="form-control" placeholder="Enter your current password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('currentPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword" class="required">New Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="newPassword" class="form-control" placeholder="Enter new password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('newPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div id="passwordStrength" class="password-strength"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword" class="required">Confirm New Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm new password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Update Password
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+                            <h3>FindNearPg</h3>
+            <p class="footer-description">India's most trusted platform for finding paying guest accommodations near colleges, offices, and city centers.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="/"><i class="fas fa-chevron-right"></i> Home</a></li>
+                <li><a href="/search"><i class="fas fa-chevron-right"></i> Properties</a></li>
+                <li><a href="#cities"><i class="fas fa-chevron-right"></i> Cities</a></li>
+                <li><a href="/about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Services</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Top Cities</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Bengaluru</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Delhi</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Mumbai</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Hyderabad</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Pune</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Chennai</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>For Property Owners</h3>
+            <a href="/Owner/login" class="btn btn-primary">
+                <i class="fas fa-home"></i> Add Your Property
+            </a><br><br>
+            <h3>Contact & Support</h3>
+            <p class="footer-description">For help, partnership, or business queries, reach out to us:</p>
+            <ul class="footer-links">
+                <li><a href="mailto:Findnearpg@gmail.com"><i class="fas fa-envelope"></i> Findnearpg@gmail.com</a></li>
+                <li><a href="https://wa.me/918217354109" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Support</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright">
+                    <p>&copy; 2025 FindNearPg. All rights reserved. | Designed with <i class="fas fa-heart heart-icon"></i> for students and professionals</p>
+    </div>
+</footer>
+
+<!-- Complete JavaScript Implementation -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+
+    // BACK BUTTON: go back to search results page
+    function goBack() {
+        // Check if we came from search results page
+        if (document.referrer && document.referrer.includes('/search')) {
+            // Go back to the previous page (search results)
+            window.history.back();
+        } else {
+            // If no referrer or didn't come from search, go to search page
+            window.location.href = '/search';
+        }
+    }
+    // Global variables
+    let userDropdownTimeout;
+    let currentUser = null;
+    let currentRating = 0;
+    const propertyId = '{{ property._id }}';
+
+    // DOM Content Loaded Event
+    document.addEventListener('DOMContentLoaded', function() {
+
+        initializeApp();
+    });
+
+    // Initialize Application
+    function initializeApp() {
+        setupEventListeners();
+        setupPropertyDetailsInteractions();
+        checkUserAuthentication();
+        setupRatingInput();
+        setupReviewForm();
+        setupContactForm();
+        setupImageModal();
+        loadSimilarProperties();
+    }
+    function setupImageModal() {
+        document.querySelectorAll('.clickable-image').forEach(img => {
+            img.addEventListener('click', function() {
+                document.getElementById('modalImage').src = this.dataset.src;
+                document.getElementById('imageModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+    }
+    // Setup Event Listeners
+    function setupEventListeners() {
+        // Avatar click handler
+        const userAvatar = document.getElementById('userAvatar');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        
+        if (userAvatar) {
+            userAvatar.addEventListener('click', handleAvatarClick);
+        }
+        
+        if (userNameDisplay) {
+            userNameDisplay.addEventListener('click', handleAvatarClick);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', handleOutsideClick);
+
+        // Password form handlers
+        setupPasswordFormHandlers();
+
+        // Modal close handlers
+        setupModalCloseHandlers();
+    }
+
+    /* Image Modal Logic: clean and robust */
+function openImageModal(imgSrc) {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    if (modal && modalImg) {
+        modalImg.src = imgSrc;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+function closeImageModal() {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    if (modal && modalImg) {
+        modal.classList.remove('active');
+        setTimeout(()=>{ modalImg.src=''; },300);
+        document.body.style.overflow = '';
+    }
+}
+// Click images to open modal
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.clickable-image').forEach(function(el){
+        el.addEventListener('click', function() {
+            const src = el.getAttribute('data-src');
+            if (src) openImageModal(src);
+        });
+    });
+    // ESC to close modal
+    document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') closeImageModal();
+    });
+    // Click outside image to close
+    document.getElementById('imageModal').addEventListener('click', function(e){
+        if (e.target === this) closeImageModal();
+    });
+});
+
+    // Show Login Prompt for Contact
+    function showLoginPrompt() {
+        showNotification('Please login to contact the property owner', 'info');
+        setTimeout(() => {
+            window.location.href = '/user/login';
+        }, 2000);
+    }
+
+    // Load Similar Properties Dynamically
+    async function loadSimilarProperties() {
+        const similarGrid = document.getElementById('similarPropertiesGrid');
+        const hasExistingProperties = similarGrid && similarGrid.innerHTML.includes('prop-card');
+        
+        if (hasExistingProperties) {
+            return; // Already has properties from backend
+        }
+
+        try {
+            const response = await fetch(`/api/properties/similar/${propertyId}`);
+            if (!response.ok) return;
+            
+            const data = await response.json();
+            if (data.status === 'success' && data.properties) {
+                renderSimilarProperties(data.properties);
+            }
+        } catch (error) {
+            console.error('Error loading similar properties:', error);
+        }
+    }
+
+    // Render Similar Properties
+    function renderSimilarProperties(properties) {
+        const similarGrid = document.getElementById('similarPropertiesGrid');
+        if (!similarGrid) return;
+
+        similarGrid.innerHTML = '';
+        
+        if (properties.length === 0) {
+            similarGrid.innerHTML = `
+                <p style="text-align: center; color: var(--gray); font-size: 1.1rem; grid-column: 1 / -1;">
+                    <i class="fas fa-home" style="margin-right: 8px;"></i>
+                    No similar properties found at the moment.
+                </p>
+            `;
+            return;
+        }
+
+        properties.forEach(prop => {
+            const propertyCard = `
+                <div class="prop-card">
+                    <div class="prop-img" style="background-image: url('${prop.image_urls && prop.image_urls[0] ? prop.image_urls[0] : '/static/placeholder.png'}')">
+                        <div class="rating-overlay">
+                            <div class="rating-stars">
+                                ${generateStarRating(prop.average_rating || 0)}
+                            </div>
+                            <div class="rating-text">${(prop.average_rating || 0).toFixed(1)} (${prop.total_reviews || 0} reviews)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="prop-body">
+                        <div class="prop-title">${prop.title || 'Premium PG'}</div>
+                        <div class="prop-loc">
+                            <i class="fas fa-map-marker-alt text-warning me-1"></i>
+                            ${prop.location}, ${prop.city}
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="prop-price">₹${(prop.price || 0).toLocaleString()} / month</span>
+                            <span class="badge bg-light text-dark">${prop.type || 'PG'}</span>
+                        </div>
+
+                        <div class="prop-tags">
+                            <span class="prop-tag"><i class="fas fa-bed"></i> ${prop.room_sharing || 'Single'}</span>
+                            <span class="prop-tag">
+                                ${prop.gender_preference === 'male' ? 
+                                    '<i class="fas fa-mars" style="color: #000000;"></i> Male' : 
+                                    prop.gender_preference === 'female' ? 
+                                    '<i class="fas fa-venus" style="color: #e91e63;"></i> Female' : 
+                                    '<i class="fas fa-venus-mars" style="color: #666;"></i> Any'
+                                }
+                            </span>
+                            ${prop.wifi ? '<span class="prop-tag"><i class="fas fa-wifi"></i> Wi-Fi</span>' : ''}
+                            ${prop.meals_included ? '<span class="prop-tag"><i class="fas fa-utensils"></i> Meals</span>' : ''}
+                        </div>
+                        ${prop._id ? 
+                            `<a href="/property/${prop._id}" class="prop-btn property-link">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>` : 
+                            `<span class="prop-btn disabled" style="opacity:0.5;cursor:not-allowed;">No Details</span>`
+                        }
+                    </div>
+                </div>
+            `;
+            similarGrid.insertAdjacentHTML('beforeend', propertyCard);
+        });
+    }
+
+    // Generate Star Rating HTML
+    function generateStarRating(rating) {
+        let stars = '';
+        for (let i = 0; i < 5; i++) {
+            const color = i < Math.floor(rating) ? '#ffc107' : '#e5e7eb';
+            stars += `<i class="fas fa-star" style="color: ${color};"></i>`;
+        }
+        return stars;
+    }
+
+    // Setup Rating Input
+    function setupRatingInput() {
+        const ratingStars = document.querySelectorAll('.rating-star');
+        ratingStars.forEach(star => {
+            star.addEventListener('click', function() {
+                currentRating = parseInt(this.dataset.rating);
+                updateRatingDisplay();
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const hoverRating = parseInt(this.dataset.rating);
+                highlightStars(hoverRating);
+            });
+        });
+
+        const ratingInput = document.getElementById('ratingInput');
+        if (ratingInput) {
+            ratingInput.addEventListener('mouseleave', function() {
+                updateRatingDisplay();
+            });
+        }
+    }
+
+    // Update Rating Display
+    function updateRatingDisplay() {
+        const ratingStars = document.querySelectorAll('.rating-star');
+        ratingStars.forEach((star, index) => {
+            if (index < currentRating) {
+                star.style.color = '#ffc107';
+            } else {
+                star.style.color = '#e5e7eb';
+            }
+        });
+    }
+
+    // Highlight Stars on Hover
+    function highlightStars(rating) {
+        const ratingStars = document.querySelectorAll('.rating-star');
+        ratingStars.forEach((star, index) => {
+            if (index < rating) {
+                star.style.color = '#ffc107';
+            } else {
+                star.style.color = '#e5e7eb';
+            }
+        });
+    }
+
+    // Setup Review Form
+    function setupReviewForm() {
+        const reviewForm = document.getElementById('reviewForm');
+        if (reviewForm) {
+            reviewForm.addEventListener('submit', handleReviewSubmit);
+        }
+    }
+
+    // Handle Review Submit
+    async function handleReviewSubmit(event) {
+        event.preventDefault();
+        
+        if (!currentUser) {
+            showNotification('Please login to write a review', 'error');
+            return;
+        }
+
+        const title = document.getElementById('reviewTitle').value.trim();
+        const comment = document.getElementById('reviewComment').value.trim();
+
+        if (!title || !comment) {
+            showNotification('Please fill all fields', 'error');
+            return;
+        }
+
+        if (currentRating === 0) {
+            showNotification('Please select a rating', 'error');
+            return;
+        }
+
+        const submitBtn = event.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn?.innerHTML;
+
+        try {
+            if (submitBtn) {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+                submitBtn.disabled = true;
+            }
+
+            const formData = new FormData();
+            formData.append('property_id', propertyId);
+            formData.append('rating', currentRating);
+            formData.append('title', title);
+            formData.append('comment', comment);
+
+            const response = await fetch('/submit_review', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (data.status === 'success') {
+                showNotification('Review submitted successfully!', 'success');
+                reviewForm.reset();
+                currentRating = 0;
+                updateRatingDisplay();
+                setTimeout(() => location.reload(), 1500);
+            } else {
+                showNotification(data.message || 'Failed to submit review', 'error');
+            }
+
+        } catch (error) {
+            console.error('Review submission error:', error);
+            showNotification('Network error. Please try again.', 'error');
+        } finally {
+            if (submitBtn && originalText) {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+    }
+
+    // Setup Contact Form
+    function setupContactForm() {
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', handleContactSubmit);
+        }
+    }
+
+    // Handle Contact Submit
+    async function handleContactSubmit(event) {
+        event.preventDefault();
+        
+        if (!currentUser) {
+            showNotification('Please login to contact the owner', 'error');
+            return;
+        }
+
+        const message = document.getElementById('contactMessage').value.trim();
+
+        if (!message) {
+            showNotification('Please enter a message', 'error');
+            return;
+        }
+
+        const submitBtn = event.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn?.innerHTML;
+
+        try {
+            if (submitBtn) {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+            }
+
+            const formData = new FormData();
+            formData.append('property_id', propertyId);
+            formData.append('message', message);
+
+            const response = await fetch('/submit_contact', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (data.status === 'success') {
+                showNotification('Message sent successfully!', 'success');
+                contactForm.reset();
+            } else {
+                showNotification(data.message || 'Failed to send message', 'error');
+            }
+
+        } catch (error) {
+            console.error('Contact submission error:', error);
+            showNotification('Network error. Please try again.', 'error');
+        } finally {
+            if (submitBtn && originalText) {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+    }
+
+    // Setup Property Details Interactions
+    function setupPropertyDetailsInteractions() {
+        // Add review button handler
+        const addReviewBtn = document.getElementById('addReviewBtn');
+        if (addReviewBtn) {
+            addReviewBtn.addEventListener('click', function() {
+                if (!currentUser) {
+                    showNotification('Please login to add your review', 'info');
+                } else {
+                    const writeSection = document.getElementById('writeReviewSection');
+                    if (writeSection) {
+                        writeSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        }
+    }
+
+    // Handle Avatar Click
+    function handleAvatarClick(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const dropdown = document.getElementById('userDropdown');
+        const avatar = document.getElementById('userAvatar');
+        
+        if (!dropdown || !avatar) return;
+
+        if (userDropdownTimeout) {
+            clearTimeout(userDropdownTimeout);
+        }
+
+        const isActive = dropdown.classList.contains('active');
+        
+        if (isActive) {
+            closeUserDropdown();
+        } else {
+            openUserDropdown();
+        }
+    }
+
+    // Open User Dropdown
+    function openUserDropdown() {
+        const dropdown = document.getElementById('userDropdown');
+        const avatar = document.getElementById('userAvatar');
+        
+        if (dropdown && avatar) {
+            dropdown.classList.add('active');
+            avatar.classList.add('active');
+        }
+    }
+
+    // Close User Dropdown
+    function closeUserDropdown() {
+        const dropdown = document.getElementById('userDropdown');
+        const avatar = document.getElementById('userAvatar');
+        
+        if (dropdown && avatar) {
+            dropdown.classList.remove('active');
+            avatar.classList.remove('active');
+        }
+    }
+
+    // Handle Outside Click
+    function handleOutsideClick(event) {
+        const dropdown = document.getElementById('userDropdown');
+        const avatar = document.getElementById('userAvatar');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        
+        if (!dropdown || !avatar) return;
+
+        const isClickInsideDropdown = dropdown.contains(event.target);
+        const isClickOnAvatar = avatar.contains(event.target);
+        const isClickOnName = userNameDisplay && userNameDisplay.contains(event.target);
+        
+        if (!isClickInsideDropdown && !isClickOnAvatar && !isClickOnName) {
+            closeUserDropdown();
+        }
+    }
+
+    // Check User Authentication
+    async function checkUserAuthentication() {
+        try {
+            const response = await fetch('/api/users/profile', { credentials: 'include' });
+            if (!response.ok) {
+                if (response.status === 401) {
+                    showAuthButtons();
+                    return;
+                }
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+            if (data.status === 'success' && data.user) {
+                showUserProfile(data.user);
+            } else {
+                showAuthButtons();
+            }
+        } catch (error) {
+            showAuthButtons();
+        }
+    }
+
+    // Show User Profile
+    function showUserProfile(user) {
+        currentUser = user;
+        
+        const authSection = document.getElementById('userAuthSection');
+        const profileSection = document.getElementById('userProfileSection');
+        
+        if (authSection) authSection.style.display = 'none';
+        if (profileSection) profileSection.style.display = 'block';
+        
+        const avatarText = user.name ? user.name.charAt(0).toUpperCase() : 'U';
+        
+        const elements = [
+            { id: 'userAvatarText', value: avatarText },
+            { id: 'userAvatarLargeText', value: avatarText },
+            { id: 'userNameDropdown', value: user.name || 'Unknown User' },
+            { id: 'userEmailDropdown', value: user.email || 'No email' },
+            { id: 'userNameDisplay', value: user.name || 'User' }
+        ];
+        
+        elements.forEach(({ id, value }) => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.textContent = value;
+            }
+        });
+
+        // Show forms for logged in users
+        const writeReviewSection = document.getElementById('writeReviewSection');
+        const contactFormSection = document.getElementById('contactFormSection');
+        
+        if (writeReviewSection) {
+            writeReviewSection.style.display = 'block';
+        }
+        
+        if (contactFormSection) {
+            contactFormSection.style.display = 'block';
+        }
+
+        // Unlock contact buttons
+        const contactLocked = document.getElementById('contactButtons');
+        const contactUnlocked = document.getElementById('contactUnlocked');
+        
+        if (contactLocked) contactLocked.style.display = 'none';
+        if (contactUnlocked) contactUnlocked.style.display = 'block';
+    }
+
+    // Show Auth Buttons
+    function showAuthButtons() {
+        currentUser = null;
+        
+        const authSection = document.getElementById('userAuthSection');
+        const profileSection = document.getElementById('userProfileSection');
+        
+        if (authSection) authSection.style.display = 'block';
+        if (profileSection) profileSection.style.display = 'none';
+
+        // Hide forms for guests
+        const writeReviewSection = document.getElementById('writeReviewSection');
+        const contactFormSection = document.getElementById('contactFormSection');
+        
+        if (writeReviewSection) {
+            writeReviewSection.style.display = 'none';
+        }
+        
+        if (contactFormSection) {
+            contactFormSection.style.display = 'none';
+        }
+
+        // Keep contact buttons locked
+        const contactLocked = document.getElementById('contactButtons');
+        const contactUnlocked = document.getElementById('contactUnlocked');
+        
+        if (contactLocked) contactLocked.style.display = 'block';
+        if (contactUnlocked) contactUnlocked.style.display = 'none';
+    }
+
+    // User Logout
+    async function userLogout() {
+        try {
+            const response = await fetch('/api/users/logout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                showAuthButtons();
+                closeUserDropdown();
+                showNotification('Logged out successfully', 'success');
+            } else {
+                showNotification(data.message || 'Logout failed', 'error');
+            }
+        } catch (error) {
+            console.error('Logout error:', error);
+            showNotification('Network error during logout', 'error');
+        }
+    }
+
+    // Show Change Password Modal
+    function showChangePasswordModal() {
+        const modal = document.getElementById('changePasswordModal');
+        if (modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        closeUserDropdown();
+    }
+
+    // Close Change Password Modal
+    function closeChangePasswordModal() {
+        const modal = document.getElementById('changePasswordModal');
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        const form = document.getElementById('changePasswordForm');
+        if (form) {
+            form.reset();
+            clearPasswordStrength();
+        }
+    }
+
+    // Setup Password Form Handlers
+    function setupPasswordFormHandlers() {
+        const newPasswordInput = document.getElementById('newPassword');
+        if (newPasswordInput) {
+            newPasswordInput.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+        }
+
+        const changePasswordForm = document.getElementById('changePasswordForm');
+        if (changePasswordForm) {
+            changePasswordForm.addEventListener('submit', handleChangePasswordSubmit);
+        }
+    }
+
+    // Setup Modal Close Handlers
+    function setupModalCloseHandlers() {
+        const modal = document.getElementById('changePasswordModal');
+        if (modal) {
+            modal.addEventListener('click', function(event) {
+                if (event.target === this) {
+                    closeChangePasswordModal();
+                }
+            });
+        }
+
+        const imageModal = document.getElementById('imageModal');
+        if (imageModal) {
+            imageModal.addEventListener('click', function(event) {
+                if (event.target === this) {
+                    closeImageModal();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeUserDropdown();
+                closeChangePasswordModal();
+                closeImageModal();
+            }
+        });
+    }
+
+    // Toggle Password Visibility
+    function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        const toggle = input?.nextElementSibling?.querySelector('i');
+        
+        if (!input || !toggle) return;
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            toggle.className = 'fas fa-eye-slash';
+        } else {
+            input.type = 'password';
+            toggle.className = 'fas fa-eye';
+        }
+    }
+
+    // Check Password Strength
+    function checkPasswordStrength(password) {
+        const strengthDiv = document.getElementById('passwordStrength');
+        if (!strengthDiv) return;
+        
+        if (!password) {
+            strengthDiv.textContent = '';
+            strengthDiv.className = 'password-strength';
+            return;
+        }
+        
+        let score = 0;
+        const checks = [
+            password.length >= 8,
+            /[a-z]/.test(password),
+            /[A-Z]/.test(password),
+            /[0-9]/.test(password),
+            /[^A-Za-z0-9]/.test(password)
+        ];
+        
+        score = checks.filter(Boolean).length;
+        
+        strengthDiv.className = 'password-strength';
+        
+        if (score < 3) {
+            strengthDiv.textContent = 'Weak password - Use mix of letters, numbers and symbols';
+            strengthDiv.classList.add('weak');
+        } else if (score < 5) {
+            strengthDiv.textContent = 'Medium strength password - Good but can be stronger';
+            strengthDiv.classList.add('medium');
+        } else {
+            strengthDiv.textContent = 'Strong password - Excellent security!';
+            strengthDiv.classList.add('strong');
+        }
+    }
+
+    // Clear Password Strength
+    function clearPasswordStrength() {
+        const strengthDiv = document.getElementById('passwordStrength');
+        if (strengthDiv) {
+            strengthDiv.textContent = '';
+            strengthDiv.className = 'password-strength';
+        }
+    }
+
+    // Handle Change Password Submit
+    async function handleChangePasswordSubmit(event) {
+        event.preventDefault();
+        
+        const currentPassword = document.getElementById('currentPassword')?.value;
+        const newPassword = document.getElementById('newPassword')?.value;
+        const confirmPassword = document.getElementById('confirmPassword')?.value;
+        
+        // Use live validation
+        if (!validateChangePasswordForm()) {
+            showNotification('Please fix the validation errors', 'error');
+            return;
+        }
+        
+        if (currentPassword === newPassword) {
+            showNotification('New password must be different from current password', 'error');
+            return;
+        }
+        
+        const submitBtn = event.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn?.innerHTML;
+        
+        try {
+            if (submitBtn) {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+                submitBtn.disabled = true;
+            }
+            
+            const response = await fetch('/api/users/change-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    currentPassword: currentPassword,
+                    newPassword: newPassword,
+                    confirmPassword: confirmPassword
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (data.success === true) {
+                showNotification('Password changed successfully!', 'success');
+                closeChangePasswordModal();
+                // Clear the form
+                document.getElementById('changePasswordForm').reset();
+                clearPasswordStrength();
+            } else {
+                showNotification(data.message || 'Failed to change password', 'error');
+            }
+        } catch (error) {
+            console.error('Change password error:', error);
+            showNotification('Network error. Please try again.', 'error');
+        } finally {
+            if (submitBtn && originalText) {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+    }
+
+    // Show Notification
+    function showNotification(message, type = 'info') {
+        if (typeof Swal !== 'undefined') {
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                background: type === 'success' ? '#00C851' : type === 'error' ? '#FF4444' : '#ffc107',
+                color: '#fff',
+                customClass: {
+                    container: 'custom-toast-container',
+                    popup: 'custom-toast-popup'
+                },
+                didOpen: (toast) => {
+                    toast.style.zIndex = '99999';
+                    toast.style.position = 'fixed';
+                    toast.style.top = '20px';
+                    toast.style.right = '20px';
+                }
+            });
+            
+            Toast.fire({
+                icon: type,
+                title: message
+            });
+        } else {
+            alert(message);
+        }
+    }
+
+    // Global Functions (for HTML onclick attributes)
+    window.toggleUserDropdown = handleAvatarClick;
+    window.userLogout = userLogout;
+    window.showChangePasswordModal = showChangePasswordModal;
+    window.closeChangePasswordModal = closeChangePasswordModal;
+    window.togglePassword = togglePassword;
+    window.showLoginPrompt = showLoginPrompt;
+    window.closeImageModal = closeImageModal;
+    
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // ... existing code ...
+        // Image loading/error handling for property images
+        document.querySelectorAll('.property-images .clickable-image').forEach(function(div){
+            const imgUrl = div.getAttribute('data-src');
+            div.classList.add('img-loading');
+            const img = new Image();
+            img.onload = function() {
+                div.classList.remove('img-loading');
+                div.style.backgroundImage = `url('${imgUrl}')`;
+            };
+            img.onerror = function() {
+                div.classList.remove('img-loading');
+                div.classList.add('img-error');
+                div.style.backgroundImage = '';
+            };
+            img.src = imgUrl;
+        });
+        // ... existing code ...
+    });
+
+    // WhatsApp official message for all WhatsApp buttons
+    document.querySelectorAll('.btn.book-btn').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Get the WhatsApp number from the button's href
+            let href = btn.getAttribute('href');
+            let number = href.match(/wa\.me\/(\d+)/);
+            
+            // Check if we have a valid number
+            if (!number || !number[1]) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Contact Not Available',
+                    text: 'Owner contact number is not available at the moment.',
+                    confirmButtonText: 'OK'
+                });
+                return;
+            }
+            
+            number = number[1];
+            
+            // Compose the official message
+            let propertyTitle = document.querySelector('.property-title')?.textContent?.trim() || 'your property';
+            let message = encodeURIComponent(`Hi, I found your property (${propertyTitle}) on FindNearPg and I am interested. Please share more details.`);
+            
+            // Show notification (simulate sending notification to owner)
+            Swal.fire({
+                icon: 'success',
+                title: 'Owner Notified',
+                html: 'The property owner has been notified of your interest via WhatsApp.<br>You will be redirected to WhatsApp now.',
+                timer: 2000,
+                showConfirmButton: false
+            });
+            
+            setTimeout(() => {
+                window.open(`https://wa.me/${number}?text=${message}`, '_blank');
+            }, 1500);
+        });
+
+        // Initialize Mobile Image Gallery
+        initializeMobileGallery();
+    });
+
+    // Mobile Image Gallery Functions
+    function initializeMobileGallery() {
+        const gallery = document.getElementById('mobileImageGallery');
+        if (!gallery) return;
+
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+        let lastScrollTime = 0;
+        let startTime = 0;
+        let velocity = 0;
+
+        // Touch events for swipe - optimized for performance
+        gallery.addEventListener('touchstart', handleTouchStart, { passive: true });
+        gallery.addEventListener('touchmove', handleTouchMove, { passive: false });
+        gallery.addEventListener('touchend', handleTouchEnd, { passive: true });
+
+        // Mouse events for desktop
+        gallery.addEventListener('mousedown', handleMouseDown);
+        gallery.addEventListener('mousemove', handleMouseMove);
+        gallery.addEventListener('mouseup', handleMouseUp);
+        gallery.addEventListener('mouseleave', handleMouseUp);
+
+        // Update dot indicators on scroll - throttled for performance
+        gallery.addEventListener('scroll', function() {
+            const now = Date.now();
+            if (now - lastScrollTime > 16) { // ~60fps throttling
+                updateActiveDot();
+                lastScrollTime = now;
+            }
+        });
+        
+        // Initial dot update
+        updateActiveDot();
+    }
+
+    function handleTouchStart(e) {
+        startX = e.touches[0].clientX;
+        startTime = Date.now();
+        isDragging = true;
+        velocity = 0;
+    }
+
+    function handleTouchMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        currentX = e.touches[0].clientX;
+        const diff = startX - currentX;
+        const gallery = document.getElementById('mobileImageGallery');
+        
+        // Calculate velocity for momentum
+        const currentTime = Date.now();
+        const timeDiff = currentTime - startTime;
+        if (timeDiff > 0) {
+            velocity = diff / timeDiff;
+        }
+        
+        // Use requestAnimationFrame for smoother scrolling
+        requestAnimationFrame(() => {
+            gallery.scrollLeft += diff;
+        });
+        
+        startX = currentX;
+        startTime = currentTime;
+    }
+
+    function handleTouchEnd() {
+        if (!isDragging) return;
+        
+        const gallery = document.getElementById('mobileImageGallery');
+        const imageWidth = 300 + 15; // image width + margin
+        const currentScroll = gallery.scrollLeft;
+        const currentImage = Math.round(currentScroll / imageWidth);
+        
+        // Determine swipe direction and threshold
+        const swipeThreshold = 50; // minimum pixels to trigger swipe
+        const totalSwipeDistance = startX - currentX;
+        
+        let targetImage = currentImage;
+        
+        // Check if swipe distance is significant enough
+        if (Math.abs(totalSwipeDistance) > swipeThreshold) {
+            if (totalSwipeDistance > 0) {
+                // Swipe left - go to next image
+                targetImage = Math.min(currentImage + 1, gallery.children.length - 1);
+            } else {
+                // Swipe right - go to previous image
+                targetImage = Math.max(currentImage - 1, 0);
+            }
+        }
+        
+        // Snap to the target image
+        const targetScroll = targetImage * imageWidth;
+        
+        gallery.scrollTo({
+            left: targetScroll,
+            behavior: 'smooth'
+        });
+        
+        // Update active dot
+        setTimeout(() => {
+            updateActiveDot();
+        }, 300);
+        
+        isDragging = false;
+        velocity = 0;
+    }
+
+    function handleMouseDown(e) {
+        startX = e.clientX;
+        startTime = Date.now();
+        isDragging = true;
+        velocity = 0;
+        e.preventDefault();
+    }
+
+    function handleMouseMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        currentX = e.clientX;
+        const diff = startX - currentX;
+        const gallery = document.getElementById('mobileImageGallery');
+        
+        // Calculate velocity for momentum
+        const currentTime = Date.now();
+        const timeDiff = currentTime - startTime;
+        if (timeDiff > 0) {
+            velocity = diff / timeDiff;
+        }
+        
+        // Use requestAnimationFrame for smoother scrolling
+        requestAnimationFrame(() => {
+            gallery.scrollLeft += diff;
+        });
+        
+        startX = currentX;
+        startTime = currentTime;
+    }
+
+    function handleMouseUp() {
+        if (!isDragging) return;
+        
+        const gallery = document.getElementById('mobileImageGallery');
+        const imageWidth = 300 + 15; // image width + margin
+        const currentScroll = gallery.scrollLeft;
+        const currentImage = Math.round(currentScroll / imageWidth);
+        
+        // Determine swipe direction and threshold
+        const swipeThreshold = 50; // minimum pixels to trigger swipe
+        const totalSwipeDistance = startX - currentX;
+        
+        let targetImage = currentImage;
+        
+        // Check if swipe distance is significant enough
+        if (Math.abs(totalSwipeDistance) > swipeThreshold) {
+            if (totalSwipeDistance > 0) {
+                // Swipe left - go to next image
+                targetImage = Math.min(currentImage + 1, gallery.children.length - 1);
+            } else {
+                // Swipe right - go to previous image
+                targetImage = Math.max(currentImage - 1, 0);
+            }
+        }
+        
+        // Snap to the target image
+        const targetScroll = targetImage * imageWidth;
+        
+        gallery.scrollTo({
+            left: targetScroll,
+            behavior: 'smooth'
+        });
+        
+        // Update active dot
+        setTimeout(() => {
+            updateActiveDot();
+        }, 300);
+        
+        isDragging = false;
+        velocity = 0;
+    }
+
+    function scrollToImage(index) {
+        const gallery = document.getElementById('mobileImageGallery');
+        const scrollAmount = (300 + 15) * index; // 300px image width + 15px margin
+        
+        // Use instant scroll for faster response
+        gallery.scrollLeft = scrollAmount;
+        
+        // Update active dot immediately
+        updateActiveDot();
+    }
+
+    function updateActiveDot() {
+        const gallery = document.getElementById('mobileImageGallery');
+        const dots = document.querySelectorAll('.dot-indicator');
+        
+        if (!gallery || !dots.length) return;
+        
+        const scrollLeft = gallery.scrollLeft;
+        const imageWidth = 300 + 15; // image width + margin
+        const currentImage = Math.round(scrollLeft / imageWidth);
+        
+        // Remove active class from all dots
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        // Add active class to current dot
+        if (dots[currentImage]) {
+            dots[currentImage].classList.add('active');
+        }
+    }
+    
+    // Call Now button notification
+    document.querySelectorAll('.btn.enquire-btn').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            // Only show notification if not disabled
+            if (btn.getAttribute('href') && !btn.classList.contains('disabled')) {
+                Swal.fire({
+                    icon: 'info',
+                    title: 'Owner Notified',
+                    html: 'The property owner has been notified of your call attempt.',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            }
+        });
+    });
+    // Contact form notification
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Message Sent',
+                    html: 'Your message has been sent to the property owner. You will be contacted soon.',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            }, 500);
+        });
+    }
+    // Simulate subscription expiry reminder (for owner, frontend only)
+    // In real app, this would be handled by backend/email
+    function showSubscriptionExpiryReminder(daysLeft) {
+        if (daysLeft === 3) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Subscription Expiry Reminder',
+                html: 'Your subscription will expire in 3 days. Please renew to continue enjoying premium features.',
+                confirmButtonText: 'OK'
+            });
+        }
+    }
+
+    // Add scroll event listener to update dots when user scrolls manually
+    document.addEventListener('DOMContentLoaded', function() {
+        const gallery = document.getElementById('mobileImageGallery');
+        if (gallery) {
+            gallery.addEventListener('scroll', function() {
+                updateActiveDot();
+            });
+        }
+    });
+
+    // No dynamic image loading: images are rendered directly from backend URLs
+
+</script>
+</body>
+</html>

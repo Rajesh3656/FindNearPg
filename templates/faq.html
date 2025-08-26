@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>FAQ - PG Accommodation Questions & Answers | FindNearPg</title>
+    <meta name="title" content="FAQ - PG Accommodation Questions & Answers | FindNearPg">
+    <meta name="description" content="Find answers to frequently asked questions about PG accommodation, booking process, amenities, and more. Get expert guidance on choosing the right PG accommodation.">
+    <meta name="keywords" content="PG accommodation FAQ, paying guest questions, student housing FAQ, PG booking guide, accommodation queries, PG accommodation help">
+    <meta name="author" content="FindNearPg">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://findnearpg.onrender.com/faq">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://findnearpg.onrender.com/faq">
+    <meta property="og:title" content="FAQ - PG Accommodation Questions & Answers | FindNearPg">
+    <meta property="og:description" content="Find answers to frequently asked questions about PG accommodation, booking process, amenities, and more. Get expert guidance on choosing the right PG accommodation.">
+    <meta property="og:image" content="https://findnearpg.onrender.com/static/og-image.jpg">
+    <meta property="og:site_name" content="FindNearPg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://findnearpg.onrender.com/faq">
+    <meta property="twitter:title" content="FAQ - PG Accommodation Questions & Answers | FindNearPg">
+    <meta property="twitter:description" content="Find answers to frequently asked questions about PG accommodation, booking process, amenities, and more. Get expert guidance on choosing the right PG accommodation.">
+    <meta property="twitter:image" content="https://findnearpg.onrender.com/static/og-image.jpg">
+    
+    <!-- Structured Data for FAQ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I book PG accommodation on FindNearPg?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You can book PG accommodation by browsing properties, contacting the owner directly through our platform, and arranging a visit. No booking fees are charged."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What amenities are typically included in PG accommodation?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Common amenities include WiFi, food (breakfast/dinner), laundry service, security, and basic furniture. Specific amenities vary by property."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How much does PG accommodation cost?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "PG accommodation costs typically range from ₹5,000 to ₹15,000 per month depending on location, amenities, and room type."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Are the PG accommodations verified?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, all PG accommodations listed on FindNearPg are verified. We conduct background checks and property inspections to ensure quality and safety."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can I find PG accommodation near my college or office?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, you can search for PG accommodations by location and find properties near colleges, universities, and offices using our search filters."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What documents do I need to rent a PG?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Typically you need ID proof (Aadhar/PAN), address proof, and sometimes a security deposit. Requirements may vary by property owner."
+                }
+            }
+        ]
+    }
+    </script>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2919350397675296"
+     crossorigin="anonymous"></script>
+    
+    <!-- CSS and JS Resources -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --primary: #ffc107;
+            --primary-dark: #e0a800;
+            --primary-light: #fff3cd;
+            --secondary: #000000;
+            --secondary-dark: #1a1a1a;
+            --accent: #ffc107;
+            --success: #00C851;
+            --warning: #ffc107;
+            --danger: #FF4444;
+            --light: #ffffff;
+            --dark: #000000;
+            --gray: #333333;
+            --light-gray: #f8f9fa;
+            --dark-gray: #1a1a1a;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            --gradient-primary: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+            --gradient-secondary: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            --gradient-bg: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: var(--gradient-bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: white !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .faq-hero {
+            background: var(--gradient-primary);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .faq-section {
+            padding: 60px 0;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            background: var(--primary-light);
+            padding: 20px;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            display: none;
+            border-top: 1px solid #eee;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-icon {
+            float: right;
+            transition: var(--transition);
+        }
+
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .contact-section {
+            background: var(--light-gray);
+            padding: 60px 0;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Header Styles */
+        .navbar-brand.logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            font-family: 'Josefin Sans', sans-serif;
+            transition: var(--transition);
+        }
+
+        .navbar-brand.logo:hover {
+            color: var(--secondary-dark);
+            transform: scale(1.02);
+        }
+
+        .navbar-brand.logo i {
+            color: var(--primary);
+            margin-right: 8px;
+            font-size: 24px;
+        }
+
+        .user-auth-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .navbar-nav {
+                margin-bottom: 1rem;
+            }
+            
+            .user-auth-section {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+            
+            .btn-primary-custom,
+            .btn-outline-custom {
+                width: 100%;
+                justify-content: center;
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .navbar-collapse {
+                padding: 1rem 0;
+            }
+            
+            .faq-hero {
+                padding: 60px 0;
+            }
+            
+            .faq-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .faq-hero .lead {
+                font-size: 1rem;
+            }
+            
+            .faq-section {
+                padding: 40px 0;
+            }
+            
+            .faq-question {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+            
+            .faq-answer {
+                padding: 15px;
+                font-size: 0.9rem;
+            }
+            
+            .contact-section {
+                padding: 40px 0;
+            }
+            
+            .contact-card {
+                margin-bottom: 1rem;
+                padding: 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand.logo {
+                font-size: 1.5rem;
+            }
+            
+            .navbar-brand.logo i {
+                font-size: 1.2rem;
+            }
+            
+            .faq-hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .btn-primary-custom,
+            .btn-outline-custom {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #BDC3C7;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495E;
+            padding-top: 1rem;
+            text-align: center;
+            color: #BDC3C7;
+        }
+
+        .user-profile-section {
+            position: relative;
+        }
+
+        .user-avatar-dropdown {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid var(--primary);
+        }
+
+        .user-name-display {
+            margin-left: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow-hover);
+            min-width: 250px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+        }
+
+        .user-avatar-dropdown:hover .user-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-info {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-avatar-large {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .user-details h6 {
+            margin: 0;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .user-details p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #eee;
+            margin: 0;
+        }
+
+        .dropdown-actions {
+            padding: 10px 0;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            color: var(--dark);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: var(--light-gray);
+            color: var(--primary);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--secondary-dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer-col p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .footer-description {
+            color: #cbd5e1;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+        }
+
+        .copyright p {
+            margin: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+                <a href="/" class="navbar-brand logo">
+                    <i class="fas fa-home"></i>
+                    FindNearPg
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/search">Properties</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="/about">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/faq">FAQ</a>
+                        </li>
+                    </ul>
+
+                    <div class="user-auth-section">
+                        <a href="/Owner/signup" class="btn-primary-custom">
+                            <i class="fas fa-home"></i>Add Your Property
+                        </a>
+                        <a href="/user/login" class="btn-outline-custom">
+                            <i class="fas fa-arrow-right"></i>Login
+                        </a>
+                        <a href="/user/signup" class="btn-outline-custom">
+                            <i class="fas fa-user"></i>Sign Up
+                        </a>
+                    </div>
+                        
+                        <!-- Enhanced User Profile Section -->
+                        <div class="user-profile-section" id="userProfileSection" style="display: none;">
+                            <div class="user-avatar-dropdown">
+                                <div class="user-avatar" id="userAvatar">
+                                    <span id="userAvatarText"></span>
+                                </div>
+                                <span class="user-name-display" id="userNameDisplay"></span>
+                                
+                                <!-- Enhanced Dropdown Menu -->
+                                <div class="user-dropdown" id="userDropdown">
+                                    <div class="user-info">
+                                        <div class="user-avatar-large" id="userAvatarLarge">
+                                            <span id="userAvatarLargeText"></span>
+                                        </div>
+                                        <div class="user-details">
+                                            <h6 id="userNameDropdown"></h6>
+                                            <p id="userEmailDropdown"></p>
+                                        </div>
+                                    </div>
+                                    <div class="dropdown-divider"></div>
+                                    <div class="dropdown-actions">
+                                        <button class="dropdown-item" onclick="showChangePasswordModal()">
+                                            <i class="fas fa-key"></i> Change Password
+                                        </button>
+                                        <button class="dropdown-item" onclick="userLogout()">
+                                            <i class="fas fa-sign-out-alt"></i> Logout
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="faq-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Frequently Asked Questions</h1>
+            <p class="lead">Find answers to common questions about PG accommodation and our services</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How do I book PG accommodation on FindNearPg?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You can book PG accommodation by browsing properties, contacting the owner directly through our platform, and arranging a visit. No booking fees are charged. Simply find a property you like, use the contact form to reach the owner, and schedule a visit to finalize the booking.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What amenities are typically included in PG accommodation?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Common amenities include WiFi, food (breakfast/dinner), laundry service, security, and basic furniture. Specific amenities vary by property. Most PGs provide basic necessities like bedding, storage space, and shared bathroom facilities. Some premium PGs may offer additional services like gym access, study rooms, or transportation.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How much does PG accommodation cost?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>PG accommodation costs typically range from ₹5,000 to ₹15,000 per month depending on location, amenities, and room type. Prices vary based on factors like proximity to colleges/offices, included meals, room sharing options, and additional facilities. You can filter properties by price range on our search page.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Are the PG accommodations verified?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, all PG accommodations listed on FindNearPg are verified. We conduct background checks and property inspections to ensure quality and safety. Our verification process includes checking property documents, visiting the premises, and verifying owner credentials to provide you with reliable accommodation options.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I find PG accommodation near my college or office?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, you can search for PG accommodations by location and find properties near colleges, universities, and offices using our search filters. Simply enter your college or office location, and we'll show you all available PG accommodations in that area with distance information.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What documents do I need to rent a PG?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Typically you need ID proof (Aadhar/PAN), address proof, and sometimes a security deposit. Requirements may vary by property owner. Some PGs may also require a reference letter, student ID (if applicable), or employment letter. It's best to check with the specific property owner about their requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is food included in PG accommodation?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Most PG accommodations include 2-3 meals per day (breakfast, lunch, and dinner). However, this varies by property. Some PGs offer only breakfast and dinner, while others may provide all meals. You can check the amenities section of each property listing to see what's included.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Can I visit the PG before booking?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, we encourage you to visit the PG accommodation before making a decision. You can contact the owner through our platform to schedule a visit. This allows you to see the facilities, meet other residents, and ask any questions directly to the owner.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What if I have issues with my PG accommodation?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>If you encounter any issues with your PG accommodation, you can contact our support team. We work with property owners to resolve complaints and ensure a good experience for all users. You can also leave reviews to help other users make informed decisions.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Do you have PG accommodations for both men and women?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, we have PG accommodations for both men and women. You can filter properties by gender preference on our search page. We also have unisex PGs available in some locations. Each property listing clearly indicates the gender preference and accommodation type.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Still Have Questions?</h2>
+                    <p class="lead mb-5">Our support team is here to help you find the perfect PG accommodation</p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="contact-card">
+                                <i class="fas fa-phone contact-icon"></i>
+                                <h5>Call Us</h5>
+                                <p>+91 82173 54109</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="contact-card">
+                                <i class="fas fa-envelope contact-icon"></i>
+                                <h5>Email Us</h5>
+                                <p>Findnearpg@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="contact-card">
+                                <i class="fas fa-comments contact-icon"></i>
+                                <h5>Live Chat</h5>
+                                <p>Available 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5>FindNearPg</h5>
+                    <p>Your trusted partner for finding the perfect PG accommodation across India. We connect students and professionals with verified, affordable housing options.</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <p><a href="/">Home</a></p>
+                    <p><a href="/search">Search Properties</a></p>
+                    <p><a href="/about">About Us</a></p>
+                    <p><a href="/faq">FAQ</a></p>
+                </div>
+                <div class="footer-section">
+                    <h5>Popular Cities</h5>
+                    <p><a href="/pg-accommodation/delhi">PG in Delhi</a></p>
+                    <p><a href="/pg-accommodation/mumbai">PG in Mumbai</a></p>
+                    <p><a href="/pg-accommodation/bangalore">PG in Bangalore</a></p>
+                    <p><a href="/pg-accommodation/hyderabad">PG in Hyderabad</a></p>
+                </div>
+                <div class="footer-section">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-phone"></i> +91-9876543210</p>
+                    <p><i class="fas fa-envelope"></i> Findnearpg@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FindNearPg. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- FAQ JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('.faq-icon');
+                    
+                    // Close other open questions
+                    faqQuestions.forEach(otherQuestion => {
+                        if (otherQuestion !== this) {
+                            otherQuestion.classList.remove('active');
+                            otherQuestion.nextElementSibling.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current question
+                    this.classList.toggle('active');
+                    answer.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://findnearpg.onrender.com/sitemap.xml
+
+# Allow all pages to be crawled
+Allow: /about
+Allow: /search
+Allow: /user/login
+Allow: /user/signup
+Allow: /Owner/login
+Allow: /Owner/signup
+Allow: /faq
+
+# Disallow admin areas
+Disallow: /admin/
+Disallow: /static/admin/ 

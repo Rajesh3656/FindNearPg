@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: findnearpg
+    env: python
+    plan: free
+    pythonVersion: 3.10.0   # ✅ ACTUALLY sets Python version for build
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true

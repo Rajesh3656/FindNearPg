@@ -1,0 +1,3488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FindNearPg</title>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2919350397675296"
+     crossorigin="anonymous"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        :root {
+            --primary: #ffc107;
+            --primary-dark: #e0a800;
+            --primary-light: #fff3cd;
+            --secondary: #000000;
+            --secondary-dark: #1a1a1a;
+            --accent: #ffc107;
+            --success: #00C851;
+            --warning: #ffc107;
+            --danger: #FF4444;
+            --light: #ffffff;
+            --dark: #000000;
+            --gray: #333333;
+            --light-gray: #f8f9fa;
+            --dark-gray: #1a1a1a;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            --gradient-primary: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+            --gradient-secondary: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            --gradient-hero: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 50%, #ffc107 100%);
+            --gradient-bg: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: var(--gradient-bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 0, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+
+
+        /* Header Styles */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-bottom: 2px solid var(--primary);
+            overflow: visible !important;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar-collapse {
+            overflow: visible !important;
+        }
+
+        .d-flex {
+            overflow: visible !important;
+        }
+
+        .navbar-brand.logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            font-family: 'Josefin Sans', sans-serif;
+            transition: var(--transition);
+        }
+
+        .navbar-brand.logo:hover {
+            color: var(--secondary-dark);
+            transform: scale(1.02);
+        }
+
+        .navbar-brand.logo i {
+            margin-right: 3px;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 36px;
+            text-shadow: 0 2px 4px rgba(255, 193, 7, 0.3);
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-outline-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--dark);
+            border: none;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Enhanced User Avatar Dropdown Styles */
+        .user-avatar-dropdown {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+            position: relative;
+            z-index: 1001;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 193, 7, 0.5);
+        }
+
+        .user-avatar.active {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.6);
+        }
+
+        .user-avatar span {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-name-display {
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1rem;
+            white-space: nowrap;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-name-display:hover {
+            color: var(--primary);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 15px);
+            right: 0;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            min-width: 320px;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-15px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid var(--primary);
+            overflow: hidden;
+        }
+
+        .user-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .user-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid var(--primary);
+        }
+
+        .user-info {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--light-gray);
+            background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+        }
+
+        .user-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border: 4px solid var(--primary);
+            box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+        }
+
+        .user-avatar-large span {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 2rem;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-details h6 {
+            margin: 0 0 8px 0;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .user-details p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .dropdown-divider {
+            height: 2px;
+            background: var(--light-gray);
+            margin: 0;
+        }
+
+        .dropdown-actions {
+            padding: 15px 0;
+            background: white;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            border-left: 4px solid transparent;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--dark);
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .dropdown-item i {
+            color: var(--primary);
+            width: 20px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Enhanced Change Password Modal */
+        .change-password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 11000;
+            animation: fadeIn 0.3s ease-out;
+            padding: 20px;
+        }
+
+        .change-password-modal.active {
+            display: flex;
+        }
+
+        .change-password-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid var(--primary);
+        }
+
+        .change-password-header {
+            background: var(--gradient-primary);
+            padding: 25px;
+            text-align: center;
+            color: var(--dark);
+            position: relative;
+            border-radius: 17px 17px 0 0;
+        }
+
+        .change-password-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+
+        .change-password-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .change-password-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+            z-index: 10;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .change-password-close:hover {
+            background: rgba(0, 0, 0, 0.2);
+            transform: scale(1.1);
+        }
+
+        .change-password-body {
+            padding: 30px 25px;
+        }
+
+        .change-password-form .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .change-password-form .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .change-password-form .form-group label.required::after {
+            content: ' *';
+            color: var(--danger);
+        }
+
+        .change-password-form .form-control {
+            width: 100%;
+            padding: 12px 50px 12px 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .change-password-form .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            padding: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+        }
+
+        .password-strength {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .password-strength.weak {
+            color: #dc2626;
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+        }
+
+        .password-strength.medium {
+            color: #d97706;
+            background: #fef3c7;
+            border-left: 4px solid #d97706;
+        }
+
+        .password-strength.strong {
+            color: #059669;
+            background: #d1fae5;
+            border-left: 4px solid #059669;
+        }
+
+        .change-password-form .btn {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        .change-password-options {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .change-password-options::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--light-gray);
+        }
+
+        .change-password-options span {
+            background: white;
+            padding: 0 20px;
+            color: var(--gray);
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            border-bottom: 1px solid var(--primary);
+            padding: 30px 0;
+        }
+
+        .search-title {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--dark);
+            font-size: 1.8rem;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            align-items: end;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .search-form .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .search-form .form-group:last-child {
+            flex: 0 0 auto;
+            min-width: auto;
+        }
+
+        .search-form label {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .search-form .form-control,
+        .search-form .form-select {
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 10px 12px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .search-form .form-control:focus,
+        .search-form .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+            outline: none;
+        }
+
+        .search-btn {
+            background: var(--gradient-primary);
+            color: var(--dark);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: var(--transition);
+            height: fit-content;
+        }
+
+        .search-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
+        }
+
+        .clear-btn {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: var(--transition);
+            height: fit-content;
+            cursor: pointer;
+        }
+
+        .clear-btn:hover {
+            background: var(--primary-light);
+            color: var(--dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 193, 7, 0.3);
+        }
+
+        .search-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: auto;
+        }
+
+        .search-buttons .search-btn,
+        .search-buttons .clear-btn {
+            flex: 0 0 auto;
+            min-width: 120px;
+            max-width: 150px;
+        }
+
+        .nearby-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 5px;
+            box-shadow: var(--card-shadow);
+            z-index: 10;
+        }
+
+        .nearby-options.active {
+            display: block;
+        }
+
+        .nearby-btn {
+            background: var(--light-gray);
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 6px 12px;
+            margin: 3px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nearby-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        /* Properties Grid */
+        .properties-grid {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .properties-grid:has(.prop-card:only-child) {
+            grid-template-columns: repeat(auto-fit, minmax(270px, 400px));
+            justify-content: center;
+        }
+
+        .properties-grid:has(.prop-card:only-child) .prop-card {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .properties-grid.single-result {
+            grid-template-columns: repeat(auto-fit, minmax(270px, 400px));
+            justify-content: center;
+        }
+
+        .properties-grid.single-result .prop-card {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .prop-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            background: #fff;
+            overflow: hidden;
+            transition: .25s ease;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, .06);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .prop-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+        }
+
+        .prop-img {
+            height: 170px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+            background-color: #f8f9fa;
+        }
+        
+        .prop-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #f8f9fa 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f8f9fa 25%, transparent 25%), 
+                        linear-gradient(45deg, transparent 75%, #f8f9fa 75%), 
+                        linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            opacity: 0.3;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Only show pattern when no background image is set */
+        .prop-img[style*="background-image"]::before {
+            display: none;
+        }
+
+        .rating-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            backdrop-filter: blur(5px);
+            z-index: 3;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 2px;
+        }
+
+        .rating-stars i {
+            color: #ffc107;
+            font-size: 0.7rem;
+        }
+
+        .rating-text {
+            font-size: 0.65rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        .prop-body {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .prop-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin: 0 0 4px;
+        }
+
+        .prop-loc {
+            font-size: .85rem;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .prop-price {
+            font-weight: 700;
+            color: #bf8b00;
+            font-size: 1.1rem;
+        }
+
+        .prop-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            font-size: .75rem;
+        }
+
+        .prop-tag {
+            background: #f1f3f5;
+            border-radius: 4px;
+            padding: 3px 6px;
+        }
+
+        .prop-btn {
+            display: block;
+            margin: 14px 0 4px;
+            background: var(--primary);
+            border: none;
+            color: #000;
+            padding: 14px;
+            font-size: .85rem;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: .25s ease;
+            margin-top: 10px;
+            width: 100%;
+            font-weight: 700;
+        }
+
+        .prop-btn:hover {
+            background: var(--primary-dark);
+            color: #000;
+            text-decoration: none;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 120px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            margin: 40px auto;
+            max-width: 600px;
+            border: 2px solid var(--primary);
+        }
+
+        .no-results i {
+            font-size: 5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(255, 193, 7, 0.3);
+        }
+
+        .no-results h3 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .no-results p {
+            color: var(--gray);
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            position: relative;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .footer-description {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .heart-icon {
+            color: #ff6b6b;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            width: 20px;
+            color: var(--accent);
+        }
+
+        .footer-col .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .footer-col .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .search-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-form .form-group {
+                min-width: 100%;
+            }
+
+            .search-form .form-group:last-child {
+                flex: 1;
+                min-width: 100%;
+            }
+
+            .search-buttons {
+                flex-direction: row;
+                gap: 10px;
+                width: 100%;
+            }
+
+            .search-buttons .search-btn,
+            .search-buttons .clear-btn {
+                flex: 1;
+                min-width: 100px;
+                max-width: none;
+            }
+
+            .properties-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 0;
+            }
+
+            .navbar-toggler {
+                padding: 8px 12px;
+                border-radius: 8px;
+                border: 1px solid var(--light-gray);
+                background: white;
+                transition: var(--transition);
+            }
+
+            .navbar-toggler:focus {
+                box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+            }
+
+            .navbar-toggler:hover {
+                background: var(--primary-light);
+                border-color: var(--primary);
+            }
+
+            .navbar-nav {
+                background: white;
+                border-radius: 12px;
+                padding: 15px;
+                margin-top: 15px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                border: 1px solid var(--light-gray);
+            }
+
+            .navbar-nav .nav-item {
+                margin: 4px 0;
+            }
+
+            .navbar-nav .nav-link {
+                border-radius: 8px;
+                margin: 2px 0;
+                font-weight: 600;
+                font-size: 0.95rem;
+                padding: 10px 15px;
+                color: var(--dark);
+                transition: var(--transition);
+            }
+
+            .navbar-nav .nav-link:hover,
+            .navbar-nav .nav-link.active {
+                background: var(--primary-light);
+                color: var(--dark);
+                transform: translateX(5px);
+            }
+
+            .navbar .d-flex {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+                margin-top: 12px;
+                align-items: center;
+            }
+
+            .navbar .d-flex .user-auth-section {
+                display: flex;
+                gap: 8px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .navbar .d-flex .btn {
+                width: 100%;
+                justify-content: center;
+                padding: 10px 16px;
+                font-size: 0.9rem;
+                border-radius: 8px;
+                font-weight: 500;
+            }
+
+            .navbar .d-flex .btn-outline-secondary,
+            .navbar .d-flex .btn-primary {
+                width: calc(50% - 4px);
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+
+            .navbar .d-flex .btn-secondary {
+                background: var(--secondary);
+                color: white;
+                border: none;
+            }
+
+            .navbar .d-flex .btn-outline-secondary {
+                background: white;
+                color: var(--primary);
+                border: 1px solid var(--primary);
+            }
+
+            .navbar .d-flex .btn-primary {
+                background: var(--primary);
+                color: var(--dark);
+                border: none;
+            }
+
+            .user-name-display {
+                display: inline !important;
+                font-size: 0.9rem;
+                max-width: 100px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .user-avatar-dropdown {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .user-dropdown {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.95);
+                min-width: 280px;
+                max-width: 90vw;
+                right: auto;
+            }
+
+            .user-dropdown.active {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            .user-dropdown::before {
+                display: none;
+            }
+
+            .search-title {
+                font-size: 1.5rem;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .prop-card {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .navbar-brand.logo {
+                font-size: 24px;
+            }
+
+            .navbar-brand.logo i {
+                font-size: 30px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .no-results {
+                padding: 80px 15px;
+                margin: 20px 15px;
+            }
+
+            .no-results i {
+                font-size: 3.5rem;
+            }
+
+            .no-results h3 {
+                font-size: 1.8rem;
+            }
+
+            .properties-grid:has(.prop-card:only-child) {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+
+            .properties-grid:has(.prop-card:only-child) .prop-card {
+                max-width: 350px;
+            }
+
+            .user-dropdown {
+                min-width: 280px;
+                right: -20px;
+            }
+
+            .change-password-content {
+                max-width: 95%;
+                margin: 10px;
+            }
+
+            .change-password-header {
+                padding: 20px;
+            }
+
+            .change-password-body {
+                padding: 20px;
+            }
+
+            .user-name-display {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .properties-grid {
+                padding: 15px;
+            }
+
+            .user-dropdown {
+                min-width: 250px;
+                right: -50px;
+            }
+
+            .user-avatar {
+                width: 38px;
+                height: 38px;
+            }
+
+            .user-avatar span {
+                font-size: 1rem;
+            }
+
+            .change-password-content {
+                max-width: 95%;
+            }
+        }
+
+        /* Toast Notification Styles - High Priority */
+        .custom-toast-container {
+            z-index: 99999 !important;
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+        }
+
+        /* SweetAlert2 Toast Override */
+        .swal2-container.swal2-toast {
+            z-index: 99999 !important;
+            position: fixed !important;
+        }
+
+        .swal2-toast {
+            z-index: 99999 !important;
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            max-width: 350px !important;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .swal2-toast .swal2-title {
+            font-size: 14px !important;
+            font-weight: 600 !important;
+            margin: 0 !important;
+            line-height: 1.4 !important;
+        }
+
+        /* About Page Styles */
+        .about-main {
+            padding-top: 0;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .hero-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 400px;
+        }
+
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            width: 350px;
+            height: 350px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow-hover);
+            color: var(--dark);
+        }
+
+        .image-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .image-placeholder p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .mission-card, .vision-card {
+            padding: 40px;
+            border-radius: 20px;
+            height: 100%;
+            transition: var(--transition);
+            border: 2px solid var(--light-gray);
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffffff 100%);
+        }
+
+        .vision-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .card-icon i {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose-us {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            height: 100%;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: var(--card-shadow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .feature-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Coming Soon Badge Styles */
+        .coming-soon-card {
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .coming-soon-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(45deg, var(--primary), #e0a800);
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+            animation: pulse-badge 2s infinite;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .coming-soon-badge i {
+            font-size: 0.9rem;
+            animation: tick 1.5s infinite;
+        }
+
+        @keyframes pulse-badge {
+            0% { 
+                box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 6px 20px rgba(255, 193, 7, 0.6);
+                transform: scale(1.05);
+            }
+            100% { 
+                box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+                transform: scale(1);
+            }
+        }
+
+        @keyframes tick {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .coming-soon-card .feature-icon {
+            opacity: 0.7;
+        }
+
+        .coming-soon-card h4 {
+            color: var(--gray);
+        }
+
+        /* Our Story Section */
+        .our-story {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .story-content h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .story-intro {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .story-timeline {
+            margin-top: 40px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .timeline-year {
+            background: var(--gradient-primary);
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-right: 25px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .timeline-content p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .story-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 500px;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .team-card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            height: 100%;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: var(--card-shadow);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .team-avatar i {
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+
+        .team-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            transform: scale(1.1);
+        }
+
+        .team-info h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .team-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .team-bio {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .team-social a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .value-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            height: 100%;
+            transition: var(--transition);
+            border: 2px solid var(--light-gray);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+
+        .value-icon i {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .value-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .value-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--gradient-primary);
+            position: relative;
+        }
+
+        .cta-content h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-lg {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+        }
+
+        /* CTA Section Button Fixes */
+        .cta-section .btn-primary {
+            background: var(--dark);
+            color: var(--primary);
+            border: 2px solid var(--dark);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-section .btn-primary:hover {
+            background: var(--secondary-dark);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .cta-section .btn-outline-secondary {
+            background: white;
+            border: 2px solid var(--dark);
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .cta-section .btn-outline-secondary:hover {
+            background: var(--dark);
+            color: white;
+            border-color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-stats {
+                gap: 25px;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .story-content h2, .cta-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .timeline-year {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-buttons .btn {
+                min-width: 250px;
+            }
+
+            .image-placeholder {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-image {
+                height: 300px;
+                margin-top: 40px;
+            }
+
+            .story-image {
+                height: 300px;
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .about-hero, .mission-vision, .why-choose-us, .our-story, .team-section, .values-section, .cta-section {
+                padding: 60px 0;
+            }
+
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-header h2, .story-content h2, .cta-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-description, .story-intro, .cta-content p {
+                font-size: 1rem;
+            }
+        }
+
+        .feedback-input {
+            border-radius: 12px !important;
+            box-shadow: 0 2px 8px rgba(255,193,7,0.08);
+            border: 2px solid #ffe082;
+            padding: 16px 16px 16px 44px !important;
+            font-size: 1.08rem;
+            background: #fffbe7;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .feedback-input:focus {
+            border-color: #ffc107;
+            box-shadow: 0 4px 16px rgba(255,193,7,0.18);
+            background: #fffde7;
+        }
+        #feedback-section .form-floating > label {
+            left: 1.2rem;
+            color: #bfa800;
+            font-weight: 500;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        #feedback-section .form-floating > .form-control:focus ~ label,
+        #feedback-section .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: #ffc107;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a href="/" class="navbar-brand logo">
+                <i class="fas fa-home"></i>
+                FindNearPg
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="/search">Properties</a>
+                    </li>
+                
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/about">About Us</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex gap-2">
+                    <a href="/Owner/login" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-home"></i> Add Your Property
+                    </a>
+                    
+                    <!-- User Authentication Section -->
+                    <div class="user-auth-section" id="userAuthSection">
+                        <a href="/user/login" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        <a href="/user/signup" class="btn btn-primary btn-sm">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </a>
+                    </div>
+                    
+                    <!-- Enhanced User Profile Section -->
+                    <div class="user-profile-section" id="userProfileSection" style="display: none;">
+                        <div class="user-avatar-dropdown">
+                            <div class="user-avatar" id="userAvatar">
+                                <span id="userAvatarText"></span>
+                            </div>
+                            <span class="user-name-display" id="userNameDisplay"></span>
+                            
+                            <!-- Enhanced Dropdown Menu -->
+                            <div class="user-dropdown" id="userDropdown">
+                                <div class="user-info">
+                                    <div class="user-avatar-large" id="userAvatarLarge">
+                                        <span id="userAvatarLargeText"></span>
+                                    </div>
+                                    <div class="user-details">
+                                        <h6 id="userNameDropdown"></h6>
+                                        <p id="userEmailDropdown"></p>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <div class="dropdown-actions">
+                                    <button class="dropdown-item" onclick="showChangePasswordModal()">
+                                        <i class="fas fa-key"></i> Change Password
+                                    </button>
+                                    <button class="dropdown-item" onclick="userLogout()">
+                                        <i class="fas fa-sign-out-alt"></i> Logout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+
+
+
+
+
+<!-- Enhanced Change Password Modal -->
+<div id="changePasswordModal" class="change-password-modal">
+    <div class="change-password-content">
+        <button class="change-password-close" onclick="closeChangePasswordModal()">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="change-password-header">
+            <h3><i class="fas fa-key"></i> Change Password</h3>
+            <p>Update your account password securely</p>
+        </div>
+        
+        <div class="change-password-body">
+            <form id="changePasswordForm" class="change-password-form">
+                <div class="form-group">
+                    <label for="currentPassword" class="required">Current Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="currentPassword" class="form-control" placeholder="Enter your current password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('currentPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword" class="required">New Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="newPassword" class="form-control" placeholder="Enter new password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('newPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div id="passwordStrength" class="password-strength"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword" class="required">Confirm New Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm new password" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Update Password
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Main About Content -->
+<main class="about-main">
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>About <span class="highlight">FindNearPg</span></h1>
+                        <p class="hero-description">
+                            India's most trusted and comprehensive platform for finding premium paying guest accommodations. 
+                            We connect students and professionals with verified, safe, and affordable PG options near their colleges, 
+                            offices, and preferred locations across major cities.
+                        </p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <h3>50,000+</h3>
+                                <p>Happy Residents</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>5,000+</h3>
+                                <p>Verified PGs</p>
+                            </div>
+                            <div class="stat-item">
+                                <h3>25+</h3>
+                                <p>Cities Covered</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-building"></i>
+                            <p>Premium PG Accommodations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="mission-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>
+                            To revolutionize the PG accommodation experience by providing a seamless, 
+                            transparent, and reliable platform that connects residents with their ideal 
+                            living spaces. We strive to eliminate the hassles of finding safe, 
+                            affordable, and comfortable accommodations.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="vision-card">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>
+                            To become India's leading accommodation platform, setting new standards for 
+                            quality, safety, and customer satisfaction in the PG industry. We envision 
+                            a future where finding your perfect home away from home is just a few clicks away.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Why Choose <span class="highlight">FindNearPg</span>?</h2>
+                <p class="section-description">
+                    We offer unmatched features and services to ensure your accommodation search is smooth and successful
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>100% Verified Properties</h4>
+                        <p>Every PG on our platform goes through rigorous verification process ensuring safety and authenticity.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <h4>Smart Location-Based Search</h4>
+                        <p>Find PGs near your college, office, or any preferred location with our advanced search filters.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <h4>Transparent Pricing</h4>
+                        <p>No hidden costs or brokerage fees. All prices are clearly mentioned with detailed breakdowns.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card coming-soon-card">
+                        <div class="coming-soon-badge">
+                            <i class="fas fa-clock"></i>
+                            <span>Coming Soon</span>
+                        </div>
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>24/7 Customer Support</h4>
+                        <p>Our dedicated support team will be available round-the-clock to assist you with any queries or issues.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <h4>High-Quality Virtual Tours</h4>
+                        <p>Explore properties with detailed photos, virtual tours, and 360-degree views before visiting.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Genuine Reviews & Ratings</h4>
+                        <p>Read authentic reviews from verified residents to make informed decisions about your stay.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="story-content">
+                        <h2>My <span class="highlight">Story</span></h2>
+                        <p class="story-intro">
+                            Born from personal experience - a MCA student who faced the real struggles of finding safe, 
+                            affordable PG accommodations. After my own challenging search just 6 months ago, 
+                            I realized how difficult it is for students and professionals to find quality housing.
+                        </p>
+                        
+                        <div class="story-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-year">Mid 2024</div>
+                                <div class="timeline-content">
+                                    <h4>The Personal Struggle</h4>
+                                    <p>As a MCA 1st year student, I spent weeks searching for a decent PG near my college. The process was frustrating - fake photos, hidden costs, unsafe locations.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">Late 2024</div>
+                                <div class="timeline-content">
+                                    <h4>The Realization</h4>
+                                    <p>After finally finding my current PG, I realized thousands of students and professionals face the same challenges daily. There had to be a better way.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">Early 2025</div>
+                                <div class="timeline-content">
+                                    <h4>The Beginning</h4>
+                                    <p>Started collecting data from fellow students and working professionals about their PG search experiences, identifying common pain points and risks.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">Now 2025</div>
+                                <div class="timeline-content">
+                                                    <h4>FindNearPg Born</h4>
+                <p>Launched FindNearPg to solve real problems - verified properties, transparent pricing, genuine reviews, and safe accommodations for students and professionals.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="story-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-graduation-cap"></i>
+                            <p>Student-First Approach</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Meet The <span class="highlight">Founder</span></h2>
+                <p class="section-description">
+                    Passionate individual dedicated to transforming your accommodation experience
+                </p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <img src="static/rajesh.jpg" alt="Rajesh K" class="team-avatar-img">
+                        </div>
+                        <div class="team-info">
+                            <h4>Rajesh K</h4>
+                            <p class="team-role">Software Full-stack Developer</p>
+                            <p class="team-bio">Full-stack developer and passionate about solving real-world accommodation problems for students and professionals.</p>
+                            <div class="team-social">
+                                <a href="https://rajeshk.onrender.com" target="_blank"><i class="fas fa-globe"></i></a>
+                                <a href="https://www.linkedin.com/in/rajesh-k-7b4aa627b"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Our <span class="highlight">Values</span></h2>
+                <p class="section-description">
+                    The principles that guide everything we do
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Customer First</h4>
+                        <p>Every decision we make is centered around providing the best experience for our users.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>Trust & Transparency</h4>
+                        <p>We believe in honest communication and transparent processes in all our interactions.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Innovation</h4>
+                        <p>Constantly evolving and adapting new technologies to improve our services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- === Compact Feedback Section === -->
+<section class="section" id="feedback-section" style="background: #f8f9fa; padding: 40px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card border-0 shadow-sm" style="border-radius: 12px; background: #fff; margin: 20px 0; border: 1px solid #e9ecef;">
+                    
+                    <div class="card-header bg-transparent border-0 text-center py-4">
+                        <div style="width: 50px; height: 50px; background: #ffc107; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                            <i class="fas fa-comment-dots" style="font-size: 1.5rem; color: white;"></i>
+                        </div>
+                        <h3 style="font-weight: 600; color: #333; margin-bottom: 10px;">We Value Your Feedback</h3>
+                        <p style="color: #666; font-size: 0.95rem; margin: 0;">
+                            Help us improve <strong>FindNearPg</strong>! Your feedback goes directly to the founder.
+                        </p>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <!-- Compact Single Line Categories -->
+                        <div class="text-center mb-3">
+                            <h6 class="text-muted mb-2" style="font-weight: 600;">What would you like to share?</h6>
+                            <div class="category-row">
+                                <div class="category-item active" data-category="suggestion">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Suggestion</span>
+                                </div>
+                                <div class="category-item" data-category="bug">
+                                    <i class="fas fa-bug"></i>
+                                    <span>Issue</span>
+                                </div>
+                                <div class="category-item" data-category="feature">
+                                    <i class="fas fa-star"></i>
+                                    <span>Feature</span>
+                                </div>
+                                <div class="category-item" data-category="general">
+                                    <i class="fas fa-comment"></i>
+                                    <span>General</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="feedbackForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="feedbackName" placeholder="Your Name" required>
+                                        <label for="feedbackName">Your Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="feedbackEmail" placeholder="Your Email" required>
+                                        <label for="feedbackEmail">Your Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="feedbackMessage" style="height: 100px; resize: vertical;" placeholder="Your feedback..." required></textarea>
+                                        <label for="feedbackMessage">Your Feedback</label>
+                                    </div>
+                                    <div class="text-end mt-1">
+                                        <small class="text-muted">
+                                            <span id="charCount">0</span>/500 characters
+                                        </small>
+                                    </div>
+                                </div>
+                                
+
+
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-warning px-4 py-2 feedback-submit-btn">
+                                        <i class="fas fa-paper-plane"></i> Send Feedback
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Success/Error Messages -->
+                        <div id="feedbackStatus" class="text-center mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content text-center">
+                <h2>Ready to Find Your Perfect PG?</h2>
+                <p>Join thousands of happy residents who found their ideal accommodation through FindNearPg</p>
+                <div class="cta-buttons">
+                    <a href="/" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i> Start Searching
+                    </a>
+                    <a href="/Owner/login" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-plus"></i> List Your Property
+                    </a>
+                    <button type="button" class="btn btn-success btn-lg" id="downloadAppBtn">
+                        <i class="fas fa-mobile-alt"></i> Download App
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+<!-- Footer -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+                            <h3>FindNearPg</h3>
+            <p class="footer-description">India's most trusted platform for finding paying guest accommodations near colleges, offices, and city centers.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <li><a href="/"><i class="fas fa-chevron-right"></i> Home</a></li>
+                <li><a href="/search"><i class="fas fa-chevron-right"></i> Properties</a></li>
+                <li><a href="#cities"><i class="fas fa-chevron-right"></i> Cities</a></li>
+                <li><a href="/about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Services</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Top Cities</h3>
+            <ul class="footer-links">
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Bengaluru</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Delhi</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Mumbai</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Hyderabad</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Pune</a></li>
+                <li><a href="#"><i class="fas fa-chevron-right"></i> Chennai</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>For Property Owners</h3>
+            <a href="/Owner/login" class="btn btn-primary">
+                <i class="fas fa-home"></i> Add Your Property
+            </a><br><br>
+            <h3>Contact & Support</h3>
+            <p class="footer-description">For help, partnership, or business queries, reach out to us:</p>
+            <ul class="footer-links">
+                <li><a href="mailto:findnearpg@gmail.com"><i class="fas fa-envelope"></i> Findnearpg@gmail.com</a></li>
+                <li><a href="https://wa.me/918217354109" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Support</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="copyright">
+                    <p>&copy; 2025 FindNearPg. All rights reserved. | Designed with <i class="fas fa-heart heart-icon"></i> for students and professionals</p>
+    </div>
+</footer>
+
+<!-- Complete JavaScript Implementation -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Global variables
+    let userDropdownTimeout;
+
+    // DOM Content Loaded Event
+    document.addEventListener('DOMContentLoaded', function() {
+
+        initializeApp();
+    });
+
+    // Initialize Application
+    function initializeApp() {
+        setupEventListeners();
+        setupSearchForm();
+        setupPropertyAnimations();
+        checkUserAuthentication();
+    }
+
+    // Setup Event Listeners
+    function setupEventListeners() {
+        // Avatar click handler
+        const userAvatar = document.getElementById('userAvatar');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        
+        if (userAvatar) {
+            userAvatar.addEventListener('click', handleAvatarClick);
+        }
+        
+        if (userNameDisplay) {
+            userNameDisplay.addEventListener('click', handleAvatarClick);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', handleOutsideClick);
+
+        // Password form handlers
+        setupPasswordFormHandlers();
+
+        // Modal close handlers
+        setupModalCloseHandlers();
+    }
+
+    // Handle Avatar Click
+    function handleAvatarClick(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+
+        
+        const dropdown = document.getElementById('userDropdown');
+        const avatar = document.getElementById('userAvatar');
+        
+        if (!dropdown || !avatar) {
+            console.error('Dropdown or avatar element not found');
+            return;
+        }
+
+        // Clear any existing timeout
+        if (userDropdownTimeout) {
+            clearTimeout(userDropdownTimeout);
+        }
+
+        // Toggle dropdown
+        const isActive = dropdown.classList.contains('active');
+        
+        if (isActive) {
+            closeUserDropdown();
+        } else {
+            openUserDropdown();
+        }
+    }
+
+    // Open User Dropdown
+    function openUserDropdown() {
+        const dropdown = document.getElementById('userDropdown');
+        const avatar = document.getElementById('userAvatar');
+        
+        if (dropdown && avatar) {
+            dropdown.classList.add('active');
+            avatar.classList.add('active');
+
+        }
+    }
+
+    // Close User Dropdown
+    function closeUserDropdown() {
+        const dropdown = document.getElementById('userDropdown');
+        const avatar = document.getElementById('userAvatar');
+        
+        if (dropdown && avatar) {
+            dropdown.classList.remove('active');
+            avatar.classList.remove('active');
+
+        }
+    }
+
+    // Handle Outside Click
+    function handleOutsideClick(event) {
+        const dropdown = document.getElementById('userDropdown');
+        const avatar = document.getElementById('userAvatar');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        
+        if (!dropdown || !avatar) return;
+
+        // Check if click is outside the dropdown and avatar
+        const isClickInsideDropdown = dropdown.contains(event.target);
+        const isClickOnAvatar = avatar.contains(event.target);
+        const isClickOnName = userNameDisplay && userNameDisplay.contains(event.target);
+        
+        if (!isClickInsideDropdown && !isClickOnAvatar && !isClickOnName) {
+            closeUserDropdown();
+        }
+    }
+
+    // Setup Search Form
+    function setupSearchForm() {
+        const nearbyInput = document.getElementById('nearby');
+        const nearbyOptions = document.getElementById('nearbyOptions');
+        const clearForm = document.getElementById('clearForm');
+        const searchForm = document.querySelector('.search-form');
+        
+        // Nearby input focus handler
+        if (nearbyInput && nearbyOptions) {
+            nearbyInput.addEventListener('focus', function() {
+                nearbyOptions.classList.add('active');
+            });
+            
+            // Hide nearby options when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!nearbyInput.contains(e.target) && !nearbyOptions.contains(e.target)) {
+                    nearbyOptions.classList.remove('active');
+                }
+            });
+        }
+        
+        // Nearby button handlers
+        const nearbyButtons = document.querySelectorAll('.nearby-btn');
+        nearbyButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                if (nearbyInput) {
+                    nearbyInput.value = this.textContent.trim();
+                    nearbyOptions.classList.remove('active');
+                }
+            });
+        });
+
+        // Clear form handler
+        if (clearForm) {
+            clearForm.addEventListener('click', clearSearchForm);
+        }
+
+        // Search form submission
+        if (searchForm) {
+            searchForm.addEventListener('submit', handleSearchFormSubmit);
+        }
+    }
+
+    // Clear Search Form
+    function clearSearchForm() {
+        const formInputs = ['location', 'type', 'gender', 'price', 'nearby'];
+        formInputs.forEach(inputId => {
+            const input = document.getElementById(inputId);
+            if (input) input.value = '';
+        });
+        
+        const nearbyOptions = document.getElementById('nearbyOptions');
+        if (nearbyOptions) {
+            nearbyOptions.classList.remove('active');
+        }
+    }
+
+    // Handle Search Form Submit
+    function handleSearchFormSubmit(event) {
+        const btn = event.target.querySelector('.search-btn');
+        if (btn) {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+            btn.disabled = true;
+        }
+    }
+
+    // Setup Property Animations
+    function setupPropertyAnimations() {
+        // Animate property cards on scroll
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.prop-card');
+            elements.forEach((element, index) => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                if(elementPosition < screenPosition) {
+                    setTimeout(() => {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0) scale(1)';
+                    }, index * 100);
+                }
+            });
+        };
+
+        // Set initial state for animated elements
+        const animatedElements = document.querySelectorAll('.prop-card');
+        animatedElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px) scale(0.95)';
+            el.style.transition = 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+
+        // Animate on scroll
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll(); // Trigger on load
+
+        // Enhanced property card interactions
+        const propertyCards = document.querySelectorAll('.prop-card');
+        propertyCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Handle single property result layout
+        const propertiesGrid = document.querySelector('.properties-grid');
+        if (propertiesGrid && propertyCards.length === 1) {
+            propertiesGrid.classList.add('single-result');
+        }
+    }
+
+    // Check User Authentication
+    async function checkUserAuthentication() {
+        try {
+            const response = await fetch('/api/users/profile', { credentials: 'include' });
+            if (!response.ok) {
+                if (response.status === 401) {
+                    showAuthButtons();
+                    return;
+                }
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+            if (data.status === 'success' && data.user) {
+                showUserProfile(data.user);
+            } else {
+                showAuthButtons();
+            }
+        } catch (error) {
+            showAuthButtons();
+        }
+    }
+
+    // Show User Profile
+    function showUserProfile(user) {
+
+        
+        const authSection = document.getElementById('userAuthSection');
+        const profileSection = document.getElementById('userProfileSection');
+        
+        if (authSection) authSection.style.display = 'none';
+        if (profileSection) profileSection.style.display = 'block';
+        
+        // Set avatar text (first letter of name)
+        const avatarText = user.name ? user.name.charAt(0).toUpperCase() : 'U';
+        
+        const elements = [
+            { id: 'userAvatarText', value: avatarText },
+            { id: 'userAvatarLargeText', value: avatarText },
+            { id: 'userNameDropdown', value: user.name || 'Unknown User' },
+            { id: 'userEmailDropdown', value: user.email || 'No email' },
+            { id: 'userNameDisplay', value: user.name || 'User' }
+        ];
+        
+        elements.forEach(({ id, value }) => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.textContent = value;
+            }
+        });
+    }
+
+    // Show Auth Buttons
+    function showAuthButtons() {
+
+        
+        const authSection = document.getElementById('userAuthSection');
+        const profileSection = document.getElementById('userProfileSection');
+        
+        if (authSection) authSection.style.display = 'block';
+        if (profileSection) profileSection.style.display = 'none';
+    }
+
+    // User Logout
+    async function userLogout() {
+        try {
+    
+            
+            const response = await fetch('/api/users/logout', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                showAuthButtons();
+                closeUserDropdown();
+                showNotification('Logged out successfully', 'success');
+            } else {
+                showNotification(data.message || 'Logout failed', 'error');
+            }
+        } catch (error) {
+            console.error('Logout error:', error);
+            showNotification('Network error during logout', 'error');
+        }
+    }
+
+    // Show Change Password Modal
+    function showChangePasswordModal() {
+        const modal = document.getElementById('changePasswordModal');
+        if (modal) {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        closeUserDropdown && closeUserDropdown();
+    }
+
+    // Close Change Password Modal
+    function closeChangePasswordModal() {
+        const modal = document.getElementById('changePasswordModal');
+        if (modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        // Reset form
+        const form = document.getElementById('changePasswordForm');
+        if (form) {
+            form.reset();
+            clearPasswordStrength && clearPasswordStrength();
+        }
+    }
+
+    // Setup Password Form Handlers
+    function setupPasswordFormHandlers() {
+        const newPasswordInput = document.getElementById('newPassword');
+        if (newPasswordInput) {
+            newPasswordInput.addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+        }
+        const changePasswordForm = document.getElementById('changePasswordForm');
+        if (changePasswordForm) {
+            changePasswordForm.addEventListener('submit', handleChangePasswordSubmit);
+        }
+    }
+
+    // Setup Modal Close Handlers
+    function setupModalCloseHandlers() {
+        const modal = document.getElementById('changePasswordModal');
+        if (modal) {
+            modal.addEventListener('click', function(event) {
+                if (event.target === this) {
+                    closeChangePasswordModal();
+                }
+            });
+        }
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeUserDropdown && closeUserDropdown();
+                closeChangePasswordModal();
+            }
+        });
+    }
+
+    // Toggle Password Visibility
+    function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        const toggle = input?.nextElementSibling?.querySelector('i');
+        if (!input || !toggle) return;
+        if (input.type === 'password') {
+            input.type = 'text';
+            toggle.className = 'fas fa-eye-slash';
+        } else {
+            input.type = 'password';
+            toggle.className = 'fas fa-eye';
+        }
+    }
+
+    // Check Password Strength
+    function checkPasswordStrength(password) {
+        const strengthDiv = document.getElementById('passwordStrength');
+        if (!strengthDiv) return;
+        if (!password) {
+            strengthDiv.textContent = '';
+            strengthDiv.className = 'password-strength';
+            return;
+        }
+        let score = 0;
+        const checks = [
+            password.length >= 8,
+            /[a-z]/.test(password),
+            /[A-Z]/.test(password),
+            /[0-9]/.test(password),
+            /[^A-Za-z0-9]/.test(password)
+        ];
+        score = checks.filter(Boolean).length;
+        strengthDiv.className = 'password-strength';
+        if (score < 3) {
+            strengthDiv.textContent = 'Weak password - Use mix of letters, numbers and symbols';
+            strengthDiv.classList.add('weak');
+        } else if (score < 5) {
+            strengthDiv.textContent = 'Medium strength password - Good but can be stronger';
+            strengthDiv.classList.add('medium');
+        } else {
+            strengthDiv.textContent = 'Strong password - Excellent security!';
+            strengthDiv.classList.add('strong');
+        }
+    }
+
+    // Clear Password Strength
+    function clearPasswordStrength() {
+        const strengthDiv = document.getElementById('passwordStrength');
+        if (strengthDiv) {
+            strengthDiv.textContent = '';
+            strengthDiv.className = 'password-strength';
+        }
+    }
+
+    // Handle Change Password Submit
+    async function handleChangePasswordSubmit(event) {
+        event.preventDefault();
+        const currentPassword = document.getElementById('currentPassword')?.value;
+        const newPassword = document.getElementById('newPassword')?.value;
+        const confirmPassword = document.getElementById('confirmPassword')?.value;
+        
+        // Use live validation
+        if (!validateChangePasswordForm()) {
+            showNotification('Please fix the validation errors', 'error');
+            return;
+        }
+        
+        if (currentPassword === newPassword) {
+            showNotification('New password must be different from current password', 'error');
+            return;
+        }
+        
+        const submitBtn = event.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn?.innerHTML;
+        try {
+            if (submitBtn) {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+                submitBtn.disabled = true;
+            }
+            const response = await fetch('/api/users/change-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    currentPassword: currentPassword,
+                    newPassword: newPassword,
+                    confirmPassword: confirmPassword
+                })
+            });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+            if (data.success === true) {
+                showNotification('Password changed successfully!', 'success');
+                closeChangePasswordModal();
+                // Clear the form
+                document.getElementById('changePasswordForm').reset();
+                clearPasswordStrength();
+            } else {
+                showNotification(data.message || 'Failed to change password', 'error');
+            }
+        } catch (error) {
+            showNotification('Network error. Please try again.', 'error');
+        } finally {
+            if (submitBtn && originalText) {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+    }
+
+    // Show Notification
+    function showNotification(message, type = 'info') {
+
+        
+        if (typeof Swal !== 'undefined') {
+            // Close any existing modals first to ensure toast is visible
+            const activeModals = document.querySelectorAll('.change-password-modal.active');
+            activeModals.forEach(modal => {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 1500,
+                timerProgressBar: true,
+                background: type === 'success' ? '#00C851' : type === 'error' ? '#FF4444' : '#ffc107',
+                color: '#fff',
+                customClass: {
+                    container: 'custom-toast-container',
+                    popup: 'custom-toast-popup'
+                },
+                didOpen: (toast) => {
+                    toast.style.zIndex = '99999';
+                    toast.style.position = 'fixed';
+                    toast.style.top = '20px';
+                    toast.style.right = '20px';
+                }
+            });
+            
+            Toast.fire({
+                icon: type,
+                title: message
+            });
+        } else {
+            alert(message);
+        }
+    }
+
+    // Smooth scroll functions
+    function scrollToSearch() {
+        const searchSection = document.querySelector('.search-section');
+        if (searchSection) {
+            searchSection.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+
+
+    // Global Functions (for HTML onclick attributes)
+    window.toggleUserDropdown = handleAvatarClick;
+    window.userLogout = userLogout;
+    window.showChangePasswordModal = showChangePasswordModal;
+    window.closeChangePasswordModal = closeChangePasswordModal;
+    window.togglePassword = togglePassword;
+
+    // Download App button handler
+    document.addEventListener('DOMContentLoaded', function() {
+        var downloadBtn = document.getElementById('downloadAppBtn');
+        if (downloadBtn) {
+            downloadBtn.addEventListener('click', function() {
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Coming Soon',
+                        text: 'The FindNearPg app is launching soon. Stay tuned!',
+                        confirmButtonColor: '#ffc107',
+                        background: '#fff',
+                        color: '#333'
+                    });
+                } else {
+                    alert('The FindNearPg app is launching soon. Stay tuned!');
+                }
+            });
+        }
+    });
+
+    // Enhanced Feedback Section Styles and Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add CSS styles for enhanced feedback section
+        const style = document.createElement('style');
+        style.textContent = `
+            /* Compact Single Line Category Styles */
+            .category-row {
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                margin: 0 auto;
+                max-width: 500px;
+            }
+            
+            .category-item {
+                background: #fff;
+                border: 1px solid #dee2e6;
+                border-radius: 20px;
+                padding: 8px 16px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: #6c757d;
+                min-width: 100px;
+                justify-content: center;
+            }
+            
+            .category-item:hover {
+                border-color: #ffc107;
+                color: #ffc107;
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(255,193,7,0.2);
+            }
+            
+            .category-item.active {
+                background: #ffc107;
+                border-color: #ffc107;
+                color: #000;
+                box-shadow: 0 2px 6px rgba(255,193,7,0.3);
+            }
+            
+            .category-item i {
+                font-size: 0.875rem;
+            }
+            
+            .category-item span {
+                white-space: nowrap;
+            }
+            
+            .feedback-submit-btn {
+                transition: all 0.2s ease;
+            }
+            
+            .feedback-submit-btn:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 8px rgba(255,193,7,0.3);
+            }
+            
+            /* Responsive Design */
+            @media (max-width: 576px) {
+                .user-name-display {
+                    font-size: 0.85rem;
+                    max-width: 80px;
+                }
+
+                .navbar .d-flex .btn-outline-secondary,
+                .navbar .d-flex .btn-primary {
+                    width: calc(50% - 4px);
+                    padding: 8px 12px;
+                    font-size: 0.85rem;
+                }
+
+                .category-row {
+                    gap: 6px;
+                }
+                
+                .category-item {
+                    padding: 6px 12px;
+                    font-size: 0.8rem;
+                    min-width: 80px;
+                }
+                
+                .category-item i {
+                    font-size: 0.8rem;
+                }
+            }
+            
+            @media (max-width: 400px) {
+                .category-row {
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 4px;
+                }
+                
+                .category-item {
+                    width: 200px;
+                    justify-content: center;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Compact category item functionality
+        const categoryItems = document.querySelectorAll('.category-item');
+        categoryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                categoryItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Character counter for feedback message
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const charCount = document.getElementById('charCount');
+        if (feedbackMessage && charCount) {
+            feedbackMessage.addEventListener('input', function() {
+                const length = this.value.length;
+                charCount.textContent = length;
+                
+                if (length > 450) {
+                    charCount.style.color = '#ff4444';
+                } else if (length > 400) {
+                    charCount.style.color = '#ff9800';
+                } else {
+                    charCount.style.color = '#666';
+                }
+                
+                if (length > 500) {
+                    this.value = this.value.substring(0, 500);
+                    charCount.textContent = '500';
+                }
+            });
+        }
+
+        // Enhanced feedback form handler
+        const feedbackForm = document.getElementById('feedbackForm');
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('feedbackName').value.trim();
+                const email = document.getElementById('feedbackEmail').value.trim();
+                const message = document.getElementById('feedbackMessage').value.trim();
+                const category = document.querySelector('.category-item.active')?.dataset.category || 'general';
+                const statusDiv = document.getElementById('feedbackStatus');
+                const submitBtn = document.querySelector('.feedback-submit-btn');
+                
+                // Validation
+                if (!name || !email || !message) {
+                    showFeedbackStatus('Please fill all required fields.', 'error');
+                    return;
+                }
+                
+                if (message.length < 10) {
+                    showFeedbackStatus('Please provide more detailed feedback (at least 10 characters).', 'error');
+                    return;
+                }
+                
+                // Show loading state
+                const originalBtnContent = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<div class="btn-loading"><i class="fas fa-spinner fa-spin"></i></div>';
+                submitBtn.disabled = true;
+                
+                try {
+                    const response = await fetch('/api/feedback', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            name, 
+                            email, 
+                            message, 
+                            category
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.status === 'success') {
+                        showFeedbackStatus('Thank you for your feedback! We appreciate your input and will review it shortly.', 'success');
+                        feedbackForm.reset();
+                        charCount.textContent = '0';
+                        categoryItems.forEach(item => item.classList.remove('active'));
+                        categoryItems[0].classList.add('active');
+                        
+                        // Show success animation
+                        submitBtn.style.background = 'linear-gradient(135deg, #00C851, #4CAF50)';
+                        setTimeout(() => {
+                            submitBtn.style.background = 'linear-gradient(135deg, #ffc107, #ff9800)';
+                        }, 2000);
+                    } else {
+                        showFeedbackStatus(data.message || 'Failed to send feedback. Please try again.', 'error');
+                    }
+                } catch (error) {
+                    showFeedbackStatus('Network error. Please check your connection and try again.', 'error');
+                } finally {
+                    submitBtn.innerHTML = originalBtnContent;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Helper function to show feedback status
+        function showFeedbackStatus(message, type) {
+            const statusDiv = document.getElementById('feedbackStatus');
+            const icon = type === 'success' ? 'check-circle' : 'exclamation-circle';
+            const color = type === 'success' ? '#059669' : '#dc2626';
+            
+            statusDiv.innerHTML = `<span style="color:${color}; font-weight:600;"><i class="fas fa-${icon}"></i> ${message}</span>`;
+            
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusDiv.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Add floating label animation
+        const feedbackInputs = document.querySelectorAll('.feedback-input');
+        feedbackInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
